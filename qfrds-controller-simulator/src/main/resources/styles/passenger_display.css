@@ -32,7 +32,7 @@
     -fx-background-color: #b0b0b0;
     -fx-border-width: 0;
     -fx-background-insets: 0;
-    -fx-padding: 2mm;
+    -fx-padding: 6mm 2mm 2mm 2mm;
 }
 
 .pv-design-prs-strips {
