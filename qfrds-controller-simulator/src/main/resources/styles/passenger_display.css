@@ -46,12 +46,118 @@
     -fx-border-width: 0;
     -fx-background-insets: 0;
     -fx-padding: 0;
-    -fx-pref-width: 39.6cm;
-    -fx-min-width: 39.6cm;
-    -fx-max-width: 39.6cm;
+    -fx-pref-width: 39.2cm;
+    -fx-min-width: 39.2cm;
+    -fx-max-width: 39.2cm;
     -fx-pref-height: 3.325cm;
     -fx-min-height: 3.325cm;
     -fx-max-height: 3.325cm;
+}
+
+/* PRS only: 2mm of board on the right and the left. Right edges stay put. */
+.pv-design-prs-layout {
+    -fx-padding: 4mm 2mm 2mm 4mm;
+}
+
+.pv-design-prs-layout .pv-design-prs-row-split,
+.pv-design-prs-layout .pv-design-prs-rows56,
+.pv-design-prs-layout .pv-design-prs-wide-split {
+    -fx-pref-width: 39.2cm;
+    -fx-min-width: 39.2cm;
+    -fx-max-width: 39.2cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-half {
+    -fx-pref-width: 19.5cm;
+    -fx-min-width: 19.5cm;
+    -fx-max-width: 19.5cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-seg-rest-black,
+.pv-design-prs-layout .pv-design-prs-rest-split {
+    -fx-pref-width: 14.8cm;
+    -fx-min-width: 14.8cm;
+    -fx-max-width: 14.8cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-seg-88-black {
+    -fx-pref-width: 8.6cm;
+    -fx-min-width: 8.6cm;
+    -fx-max-width: 8.6cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-rows56-left,
+.pv-design-prs-layout .pv-design-prs-col30-split,
+.pv-design-prs-layout .pv-design-prs-col295-split {
+    -fx-pref-width: 29.8cm;
+    -fx-min-width: 29.8cm;
+    -fx-max-width: 29.8cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-boarding {
+    -fx-pref-width: 6.9cm;
+    -fx-min-width: 6.9cm;
+    -fx-max-width: 6.9cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-board-value {
+    -fx-pref-width: 8cm;
+    -fx-min-width: 8cm;
+    -fx-max-width: 8cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-seg-202-orange {
+    -fx-pref-width: 21.5cm;
+    -fx-min-width: 21.5cm;
+    -fx-max-width: 21.5cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-operator {
+    -fx-pref-width: 6.9cm;
+    -fx-min-width: 6.9cm;
+    -fx-max-width: 6.9cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-seg-228-225 {
+    -fx-pref-width: 22.7cm;
+    -fx-max-width: 22.7cm;
+}
+
+/* PRS: 2mm more at the top. Taken from the boarding row and the top of the QR. */
+.pv-design-prs-layout .pv-design-prs-seg-7-24,
+.pv-design-prs-layout .pv-design-prs-seg-62-24,
+.pv-design-prs-layout .pv-design-prs-seg-81-24 {
+    -fx-pref-height: 2.2cm;
+    -fx-min-height: 2.2cm;
+    -fx-max-height: 2.2cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-rows56,
+.pv-design-prs-layout .pv-design-prs-rows56-left,
+.pv-design-prs-layout .pv-design-prs-seg-94-span56 {
+    -fx-pref-height: 7.6cm;
+    -fx-min-height: 7.6cm;
+    -fx-max-height: 7.6cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-half-tail {
+    -fx-pref-width: 19.5cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-seg-147-black {
+    -fx-pref-width: 14.5cm;
+    -fx-max-width: 14.5cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-rest-split-147 {
+    -fx-pref-width: 14.5cm;
+}
+
+.pv-design-prs-layout .pv-design-prs-seg-94-maroon,
+.pv-design-prs-layout .pv-design-prs-seg-94-span56,
+.pv-design-prs-layout .pv-design-prs-seg-94-225 {
+    -fx-pref-width: 9.2cm;
+    -fx-max-width: 9.2cm;
 }
 
 .pv-design-uts-box-yellow {
