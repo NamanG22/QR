@@ -56,7 +56,7 @@
 
 /* PRS only: 2mm of board on the right and the left. Right edges stay put. */
 .pv-design-prs-layout {
-    -fx-padding: 4mm 2mm 2mm 4mm;
+    -fx-padding: 6mm 2mm 3mm 4mm;
 }
 
 .pv-design-prs-layout .pv-design-prs-row-split,
@@ -138,6 +138,26 @@
     -fx-pref-height: 7.6cm;
     -fx-min-height: 7.6cm;
     -fx-max-height: 7.6cm;
+}
+
+/* PRS rows 2–4 (From, Train, Date) are 1mm shorter: 2mm more at the top, 1mm more at the bottom. */
+.pv-design-prs-layout .pv-design-prs-row-split,
+.pv-design-prs-layout .pv-design-prs-half,
+.pv-design-prs-layout .pv-design-prs-half-tail,
+.pv-design-prs-layout .pv-design-prs-seg-5,
+.pv-design-prs-layout .pv-design-prs-seg-rest-black,
+.pv-design-prs-layout .pv-design-prs-seg-48,
+.pv-design-prs-layout .pv-design-prs-seg-147-black,
+.pv-design-prs-layout .pv-design-prs-rest-split,
+.pv-design-prs-layout .pv-design-prs-seg-6-black,
+.pv-design-prs-layout .pv-design-prs-seg-88-black,
+.pv-design-prs-layout .pv-design-prs-seg-48-black,
+.pv-design-prs-layout .pv-design-prs-rest-split-147,
+.pv-design-prs-layout .pv-design-prs-seg-51,
+.pv-design-prs-layout .pv-design-prs-seg-94-maroon {
+    -fx-pref-height: 2.3cm;
+    -fx-min-height: 2.3cm;
+    -fx-max-height: 2.3cm;
 }
 
 .pv-design-prs-layout .pv-design-prs-half-tail {
