@@ -811,10 +811,10 @@
                         </StackPane>
                     </HBox>
                     <HBox fx:id="designUtsWrap" alignment="TOP_LEFT" managed="false" visible="false">
-                        <StackPane fx:id="designUtsBox" alignment="TOP_LEFT" styleClass="pv-design-prs-box">
+                        <StackPane fx:id="designUtsBox" alignment="TOP_LEFT" styleClass="pv-design-prs-box,pv-design-uts-box">
                             <VBox maxWidth="Infinity" styleClass="pv-design-prs-strips"
                                   StackPane.alignment="TOP_LEFT">
-                                <StackPane maxWidth="Infinity" alignment="BOTTOM_LEFT"
+                                <StackPane alignment="BOTTOM_LEFT"
                                            styleClass="pv-design-uts-box-yellow"
                                            VBox.vgrow="NEVER">
                                     <Label alignment="BOTTOM_LEFT" maxWidth="Infinity" maxHeight="Infinity"
@@ -841,7 +841,7 @@
                                         </ImageView>
                                     </HBox>
                                 </StackPane>
-                                <HBox maxWidth="Infinity" styleClass="pv-design-prs-row-split"
+                                <HBox styleClass="pv-design-prs-row-split"
                                       VBox.vgrow="NEVER">
                                     <HBox styleClass="pv-design-prs-half" HBox.hgrow="NEVER">
                                         <VBox alignment="TOP_LEFT" styleClass="pv-design-prs-seg-5,pv-design-prs-label"
@@ -869,7 +869,7 @@
                                         </StackPane>
                                     </HBox>
                                 </HBox>
-                                <HBox maxWidth="Infinity" styleClass="pv-design-prs-row-split"
+                                <HBox styleClass="pv-design-prs-row-split"
                                       VBox.vgrow="NEVER">
                                     <HBox styleClass="pv-design-prs-half" HBox.hgrow="NEVER">
                                         <VBox alignment="TOP_LEFT" styleClass="pv-design-prs-seg-5,pv-design-prs-label"
@@ -930,7 +930,7 @@
                                         </HBox>
                                     </HBox>
                                 </HBox>
-                                <HBox maxWidth="Infinity" styleClass="pv-design-prs-rows56"
+                                <HBox styleClass="pv-design-prs-rows56"
                                       VBox.vgrow="NEVER">
                                     <VBox styleClass="pv-design-uts-rows56-left" HBox.hgrow="NEVER">
                                         <HBox styleClass="pv-design-prs-col30-split" VBox.vgrow="NEVER">
@@ -981,7 +981,7 @@
                                                    managed="false" preserveRatio="true" smooth="true" visible="false"/>
                                     </StackPane>
                                 </HBox>
-                                <HBox maxWidth="Infinity" styleClass="pv-design-prs-wide-split"
+                                <HBox styleClass="pv-design-prs-wide-split"
                                       VBox.vgrow="NEVER">
                                     <HBox maxWidth="Infinity" styleClass="pv-design-prs-col30-split" HBox.hgrow="NEVER">
                                         <VBox alignment="CENTER" styleClass="pv-design-prs-seg-7-225,pv-design-prs-label,pv-design-prs-operator"

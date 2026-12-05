@@ -59,12 +59,50 @@
     -fx-border-width: 0;
     -fx-background-insets: 0;
     -fx-padding: 0;
-    -fx-pref-width: 39.6cm;
-    -fx-min-width: 39.6cm;
-    -fx-max-width: 39.6cm;
+    -fx-pref-width: 39.4cm;
+    -fx-min-width: 39.4cm;
+    -fx-max-width: 39.4cm;
     -fx-pref-height: 5.95cm;
     -fx-min-height: 5.95cm;
     -fx-max-height: 5.95cm;
+}
+
+/* UTS only: another 2mm of board showing on the right of every row.
+   Rightmost cell of each row is 2mm shorter so the edges still line up. */
+.pv-design-uts-box .pv-design-prs-row-split,
+.pv-design-uts-box .pv-design-prs-rows56,
+.pv-design-uts-box .pv-design-prs-wide-split {
+    -fx-pref-width: 39.4cm;
+    -fx-min-width: 39.4cm;
+    -fx-max-width: 39.4cm;
+}
+
+.pv-design-uts-box .pv-design-prs-half-tail {
+    -fx-pref-width: 19.5cm;
+}
+
+.pv-design-uts-box .pv-design-prs-seg-147-black {
+    -fx-pref-width: 14.5cm;
+    -fx-max-width: 14.5cm;
+}
+
+.pv-design-uts-box .pv-design-prs-rest-split-147 {
+    -fx-pref-width: 14.5cm;
+}
+
+.pv-design-uts-box .pv-design-prs-seg-94-maroon,
+.pv-design-uts-box .pv-design-prs-seg-94-span56,
+.pv-design-uts-box .pv-design-prs-seg-94-225 {
+    -fx-pref-width: 9.2cm;
+    -fx-max-width: 9.2cm;
+}
+
+/* UTS: QR is 2mm shorter from the bottom, so the operator row sits 2mm higher. */
+.pv-design-uts-box .pv-design-prs-rows56,
+.pv-design-uts-box .pv-design-prs-seg-94-span56 {
+    -fx-pref-height: 7.6cm;
+    -fx-min-height: 7.6cm;
+    -fx-max-height: 7.6cm;
 }
 
 .pv-design-prs-title {
@@ -924,16 +962,16 @@ VBox.pv-design-uts-train-type {
 .pv-design-uts-rows56-left {
     -fx-spacing: 2mm;
     -fx-fill-width: true;
-    -fx-alignment: CENTER_LEFT;
+    -fx-alignment: TOP_LEFT;
     -fx-background-color: transparent;
     -fx-border-width: 0;
-    -fx-padding: 0;
+    -fx-padding: 1.4cm 0 0 0;
     -fx-pref-width: 30cm;
     -fx-min-width: 30cm;
     -fx-max-width: 30cm;
-    -fx-pref-height: 7.8cm;
-    -fx-min-height: 7.8cm;
-    -fx-max-height: 7.8cm;
+    -fx-pref-height: 7.6cm;
+    -fx-min-height: 7.6cm;
+    -fx-max-height: 7.6cm;
 }
 
 .pv-design-prs-seg-94-span56 {
