@@ -62,15 +62,15 @@
     -fx-pref-width: 39.2cm;
     -fx-min-width: 39.2cm;
     -fx-max-width: 39.2cm;
-    -fx-pref-height: 5.75cm;
-    -fx-min-height: 5.75cm;
-    -fx-max-height: 5.75cm;
+    -fx-pref-height: 5.55cm;
+    -fx-min-height: 5.55cm;
+    -fx-max-height: 5.55cm;
 }
 
 /* UTS only: 2mm of board on the top and the left, matching the right.
    Right edges stay put. The named left value boxes are 2mm shorter. */
 .pv-design-uts-box {
-    -fx-padding: 4mm 2mm 2mm 4mm;
+    -fx-padding: 6mm 2mm 2mm 4mm;
 }
 
 .pv-design-uts-box .pv-design-prs-row-split,

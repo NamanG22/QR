@@ -834,7 +834,7 @@
                                     </HBox>
                                     <HBox alignment="TOP_RIGHT" spacing="2.0" styleClass="pv-design-prs-header-right"
                                           StackPane.alignment="TOP_RIGHT">
-                                        <ImageView fitHeight="212.4" preserveRatio="true" smooth="true">
+                                        <ImageView fitHeight="204.8" preserveRatio="true" smooth="true">
                                             <image>
                                                 <Image url="@../images/logo.jpg"/>
                                             </image>
