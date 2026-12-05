@@ -834,7 +834,7 @@
                                     </HBox>
                                     <HBox alignment="TOP_RIGHT" spacing="2.0" styleClass="pv-design-prs-header-right"
                                           StackPane.alignment="TOP_RIGHT">
-                                        <ImageView fitHeight="220.0" preserveRatio="true" smooth="true">
+                                        <ImageView fitHeight="212.4" preserveRatio="true" smooth="true">
                                             <image>
                                                 <Image url="@../images/logo.jpg"/>
                                             </image>
@@ -939,7 +939,7 @@
                                                 <Label styleClass="pv-design-prs-label-en,pv-design-uts-train-type-en" text="Type of Train"/>
                                                 <Label styleClass="pv-design-prs-label-hi,pv-design-uts-train-type-hi" text="ट्रेन का प्रकार"/>
                                             </VBox>
-                                            <StackPane alignment="CENTER_LEFT" styleClass="pv-design-prs-seg-81-24"
+                                            <StackPane alignment="CENTER_LEFT" styleClass="pv-design-prs-seg-81-24,pv-design-uts-mid-value"
                                                        HBox.hgrow="NEVER">
                                                 <Label fx:id="designUtsTrainType" maxHeight="Infinity" maxWidth="Infinity"
                                                        styleClass="pv-design-prs-value" text="" wrapText="true"/>
@@ -949,7 +949,7 @@
                                                 <Label styleClass="pv-design-prs-label-en,pv-design-uts-train-type-en" text="Pay Mode"/>
                                             </VBox>
                                             <StackPane alignment="CENTER_LEFT" maxWidth="Infinity"
-                                                       styleClass="pv-design-prs-seg-81-24"
+                                                       styleClass="pv-design-prs-seg-81-24,pv-design-uts-pay-value"
                                                        HBox.hgrow="ALWAYS">
                                                 <Label fx:id="designUtsPayMode" maxHeight="Infinity" maxWidth="Infinity"
                                                        styleClass="pv-design-prs-value" text="" wrapText="true"/>
@@ -961,7 +961,7 @@
                                                 <Label styleClass="pv-design-prs-label-en,pv-design-uts-txn-en" text="Transaction"/>
                                                 <Label styleClass="pv-design-prs-label-en,pv-design-uts-txn-en" text="Type"/>
                                             </VBox>
-                                            <StackPane alignment="CENTER_LEFT" styleClass="pv-design-prs-seg-81-24"
+                                            <StackPane alignment="CENTER_LEFT" styleClass="pv-design-prs-seg-81-24,pv-design-uts-mid-value"
                                                        HBox.hgrow="NEVER">
                                                 <Label fx:id="designUtsTxnType" maxHeight="Infinity" maxWidth="Infinity"
                                                        styleClass="pv-design-prs-value" text="" wrapText="true"/>
