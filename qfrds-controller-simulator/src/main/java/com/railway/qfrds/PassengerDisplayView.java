@@ -768,7 +768,7 @@ public class PassengerDisplayView implements Initializable {
         prsPaxRows.clear();
         bindPrsQr(null);
         clearDesignValues();
-        showDesignPrsBoard();
+        showDesignUtsBoard();
     }
 
     /** Short terminal id derived from transaction id for the UTS header strip. */
