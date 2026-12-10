@@ -15,7 +15,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
         <javafx.version>21.0.5</javafx.version>
-        <jserialcomm.version>2.10.4</jserialcomm.version>
+        <jserialcomm.version>2.11.4</jserialcomm.version>
         <zxing.version>3.5.3</zxing.version>
         <jpackage.maven.plugin.version>1.6.5</jpackage.maven.plugin.version>
         <jpackage.app.name>QFRDS</jpackage.app.name>
