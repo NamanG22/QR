@@ -158,6 +158,7 @@ public class ControllerStatusView implements Initializable {
     }
 
     public void appendLog(String line) {
+        CrisTrafficLog.app(line);
         if (parseLogArea != null) {
             parseLogArea.appendText(line + "\n");
             parseLogArea.positionCaret(parseLogArea.getText().length());

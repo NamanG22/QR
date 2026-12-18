@@ -15,6 +15,7 @@ final class SerialDiagLog {
     static void write(String message) {
         String line = Instant.now() + " " + message;
         System.err.println(line);
+        CrisTrafficLog.diag(message);
         Path logDir = resolveLogDir();
         try {
             Files.createDirectories(logDir);

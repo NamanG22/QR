@@ -206,6 +206,7 @@ public final class MultiSerialListenerService implements LineInputService {
 
     private void dispatchLine(String portName, String line) {
         lastRxNanos = System.nanoTime();
+        CrisTrafficLog.frameRx(portName, line);
         SerialDiagLog.write(portName + " RX " + line.length() + " chars: " + truncate(line, 200));
         if (heartbeatCallback != null) {
             try {
@@ -246,6 +247,7 @@ public final class MultiSerialListenerService implements LineInputService {
                 continue;
             }
             int written = session.port.writeBytes(bytes, bytes.length);
+            CrisTrafficLog.tx(session.portName, bytes, written);
             if (written > 0) {
                 any = true;
                 try {
@@ -305,6 +307,7 @@ public final class MultiSerialListenerService implements LineInputService {
                         break;
                     }
                     if (read > 0) {
+                        CrisTrafficLog.rawRx(portName, buf, read);
                         onBytesReceived(this, buf, read);
                     } else if (read < 0 || !port.isOpen()) {
                         break;
