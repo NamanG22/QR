@@ -1009,18 +1009,21 @@
                     </StackPane>
                 </top>
             </BorderPane>
+
+            <!-- TEMP (CRIS link debugging): status bar floated in the middle of the screen, on top of
+                 the board, so it is visible. Original: this HBox lived in the root <bottom>. Move back after. -->
+            <HBox fx:id="passengerFooter" alignment="CENTER_LEFT" styleClass="passenger-footer-tech"
+                  StackPane.alignment="CENTER" maxWidth="-Infinity" maxHeight="-Infinity"
+                  style="-fx-border-color: #c00000; -fx-border-width: 2;">
+                <padding>
+                    <Insets bottom="6.0" left="10.0" right="10.0" top="4.0"/>
+                </padding>
+                <Label fx:id="footerLinkStatus" styleClass="footer-note" text="RS232 —"/>
+                <Region prefWidth="12.0"/>
+                <Label fx:id="footerLastUpdated" styleClass="footer-note" text="Last updated: —"/>
+                <Region prefWidth="12.0"/>
+                <Label styleClass="footer-note" text="QFRDS passenger display"/>
+            </HBox>
         </StackPane>
     </center>
-    <bottom>
-        <HBox fx:id="passengerFooter" alignment="CENTER_LEFT" styleClass="passenger-footer-tech">
-            <padding>
-                <Insets bottom="6.0" left="10.0" right="10.0" top="4.0"/>
-            </padding>
-            <Label fx:id="footerLinkStatus" styleClass="footer-note" text="RS232 —"/>
-            <Region prefWidth="12.0"/>
-            <Label fx:id="footerLastUpdated" styleClass="footer-note" text="Last updated: —"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label styleClass="footer-note" text="QFRDS passenger display"/>
-        </HBox>
-    </bottom>
 </BorderPane>
