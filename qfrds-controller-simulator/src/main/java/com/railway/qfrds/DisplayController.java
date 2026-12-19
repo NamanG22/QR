@@ -26,6 +26,10 @@ public final class DisplayController {
     private TicketData utsTicket = TicketData.blankUts();
     private PrsTdrc prsTicket = PrsTdrc.blank();
 
+    /** Spec note 4: after 5 minutes without a ticket command, flush all but operator/terminal/window. */
+    static final javafx.util.Duration INACTIVITY_FLUSH = javafx.util.Duration.minutes(5);
+    private javafx.animation.PauseTransition inactivityTimer;
+
     public DisplayController(ControllerStatusView statusView, PassengerDisplayView passengerView) {
         this.statusView = Objects.requireNonNull(statusView, "statusView");
         this.passengerView = Objects.requireNonNull(passengerView, "passengerView");
@@ -45,13 +49,8 @@ public final class DisplayController {
             statusView.setLinkLabel(serial.linkLabel());
             statusView.setMockMode(serial.isMockMode());
             statusView.setReconnectCount(serial.getReconnectAttempts());
-            if (UpiQrConfig.isConfigured()) {
-                statusView.appendLog(LogFormatter.ts(
-                        "UPI QR enabled — VPA " + UpiQrConfig.vpa() + " (" + UpiQrConfig.payeeName() + ")"));
-            } else {
-                statusView.appendLog(LogFormatter.ts(
-                        "UPI QR not set — using ticket-text QR"));
-            }
+            statusView.appendLog(LogFormatter.ts(
+                    "UTS QR is shown only when CRIS sends code 22"));
             statusView.appendLog(LogFormatter.ts(
                     SerialPortConfig.useExplicitPort()
                             ? "RS232 listener on " + SerialPortConfig.explicitPortName()
@@ -67,6 +66,26 @@ public final class DisplayController {
         );
         sync.setCycleCount(javafx.animation.Animation.INDEFINITE);
         sync.play();
+
+        inactivityTimer = new javafx.animation.PauseTransition(INACTIVITY_FLUSH);
+        inactivityTimer.setOnFinished(e -> flushAfterInactivity());
+    }
+
+    /** Restarts the 5-minute inactivity countdown. JavaFX thread only. */
+    private void touchActivity() {
+        if (inactivityTimer != null) {
+            inactivityTimer.playFromStart();
+        }
+    }
+
+    /** Clears everything except operator, terminal and window number. JavaFX thread only. */
+    private void flushAfterInactivity() {
+        utsTicket = TicketData.blankUtsKeepingOperator(utsTicket.getOperator());
+        prsTicket = PrsTdrc.blank();
+        passengerView.clearDisplay();
+        passengerView.applyTicketUpdate(utsTicket, null);
+        statusView.setQrGenerationStatus("—");
+        statusView.appendLog(LogFormatter.ts("No ticket activity for 5 minutes — display flushed (operator kept)"));
     }
 
     public void shutdown() {
@@ -80,12 +99,20 @@ public final class DisplayController {
      */
     private void handleRawLine(String line) {
         packetsReceived++;
+        if (!isPrsPing(line)) {
+            Platform.runLater(this::touchActivity);
+        }
         if (PrsFrame.isFrame(line)) {
             handlePrsLine(line);
             return;
         }
         TicketPacketParser.ParseResult result = parser.parse(line);
         Platform.runLater(() -> applyPacketToUi(line, result));
+    }
+
+    private static boolean isPrsPing(String line) {
+        return PrsFrame.isFrame(line)
+                && PrsFrame.unwrap(line).map(f -> PrsFrame.SUB_PING.equals(f.subFunction())).orElse(false);
     }
 
     private void handlePrsLine(String line) {
@@ -228,10 +255,11 @@ public final class DisplayController {
 
         TicketPacketParser.Kind kind = result.getKind().orElse(null);
         if (kind == TicketPacketParser.Kind.UTS_SELECT) {
-            utsTicket = TicketData.blankUts();
+            // Operator, terminal and window stay on screen (spec note 2); only code 13 clears them.
+            utsTicket = TicketData.blankUtsKeepingOperator(utsTicket.getOperator());
             statusView.setDetectedTicketType("UTS");
             statusView.setQrGenerationStatus("—");
-            statusView.appendLog(LogFormatter.ts("Thin Client UTS selected (code 00)"));
+            statusView.appendLog(LogFormatter.ts("Thin Client UTS selected (code 00/11)"));
             passengerView.applyTicketUpdate(utsTicket, null);
             statusView.pulseDisplayPipelineLed();
             return;
@@ -281,9 +309,7 @@ public final class DisplayController {
         if (kind == TicketPacketParser.Kind.FARE) {
             String fare = result.getTwoDigit().orElseThrow();
             utsTicket = utsTicket.withFare(fare);
-            statusView.setDetectedTicketType("UTS");
-            statusView.appendLog(LogFormatter.ts("Fare (code 08): " + fare));
-            refreshUtsQrAndDisplay();
+            applyUtsPartial("Fare (code 08): " + fare);
             return;
         }
         if (kind == TicketPacketParser.Kind.CLASS) {
@@ -315,11 +341,8 @@ public final class DisplayController {
                     .withTravelClass("")
                     .withTxnType(CommandSet.REFUND_CODE_VALUE)
                     .withFare(refund.getAmount());
-            statusView.setDetectedTicketType("UTS");
-            statusView.appendLog(LogFormatter.ts(
-                    "Cancellation refund (code 14): " + refund.getCode() + " " + refund.getType()
-                            + " " + refund.getAmount()));
-            refreshUtsQrAndDisplay();
+            applyUtsPartial("Cancellation refund (code 14): " + refund.getCode() + " " + refund.getType()
+                    + " " + refund.getAmount());
             return;
         }
         if (kind == TicketPacketParser.Kind.OPERATOR) {
@@ -345,6 +368,12 @@ public final class DisplayController {
             String gateway = result.getTwoDigit().orElseThrow();
             utsTicket = utsTicket.withPaymentGw(gateway);
             applyUtsPartial("Payment gateway (code 21): " + gateway);
+            return;
+        }
+        if (kind == TicketPacketParser.Kind.PAY_MODE) {
+            String payMode = result.getTwoDigit().orElseThrow();
+            utsTicket = utsTicket.withPayMode(payMode);
+            applyUtsPartial("Pay Mode (code 23): " + payMode);
             return;
         }
         if (kind == TicketPacketParser.Kind.QR_PAYLOAD) {
@@ -381,7 +410,7 @@ public final class DisplayController {
     private void applyUtsPartial(String message) {
         statusView.setDetectedTicketType("UTS");
         statusView.appendLog(LogFormatter.ts(message));
-        if (!utsTicket.getQrPayload().isBlank() || !utsTicket.getFare().isBlank()) {
+        if (!utsTicket.getQrPayload().isBlank()) {
             refreshUtsQrAndDisplay();
         } else {
             passengerView.applyTicketUpdate(utsTicket, null);
@@ -389,10 +418,18 @@ public final class DisplayController {
         statusView.pulseDisplayPipelineLed();
     }
 
+    /**
+     * Renders the code 22 QR exactly as CRIS sent it (it is signed, so it is never edited).
+     * With no code 22 the board shows no QR and no "Scan QR" banner.
+     */
     private void refreshUtsQrAndDisplay() {
-        String qrPayload = utsTicket.getQrPayload().isBlank()
-                ? qrGenerator.buildQrPayload(utsTicket)
-                : UpiQueryAmount.overlayFare(utsTicket.getQrPayload(), utsTicket.getFare());
+        String qrPayload = utsTicket.getQrPayload();
+        if (qrPayload.isBlank()) {
+            statusView.setQrGenerationStatus("—");
+            passengerView.applyTicketUpdate(utsTicket, null);
+            statusView.pulseDisplayPipelineLed();
+            return;
+        }
         QRGeneratorService.OptionalImageResult qrImage = qrGenerator.renderQrImage(qrPayload);
         if (!qrImage.isSuccess()) {
             statusView.setQrGenerationStatus("FAILED: " + qrImage.getError());

@@ -218,11 +218,18 @@ public class PassengerDisplayView implements Initializable {
     @FXML
     private Label designUtsTxnType;
     @FXML
-    private Label designUtsOperatorName;
+    private Label designUtsOperator;
+    @FXML
+    private Label designUtsPaymentGw;
+    @FXML
+    private Label designUtsScanHint;
     @FXML
     private StackPane designUtsQrPlaceholder;
     @FXML
     private ImageView designUtsQrImage;
+
+    /** Blinks the "Scan QR code to Pay" banner while a code 22 QR is on screen. */
+    private javafx.animation.Timeline scanHintBlink;
 
     @FXML
     private Label footerLastUpdated;
@@ -243,6 +250,7 @@ public class PassengerDisplayView implements Initializable {
         Tooltip.install(prsLogoPlaceholder, new Tooltip("Indian Railways Logo"));
         initPassengerTable();
         initDesignPaxSheet();
+        initScanHintBlink();
         clearAll();
         bindDesignBoxToScreen();
         setLinkStatus("—", false, false, 0, "starting");
@@ -274,7 +282,7 @@ public class PassengerDisplayView implements Initializable {
                 .filter(s -> !s.isBlank())
                 .orElseGet(() -> compactTerminalId(t.getTransactionId()));
         String windowNo = t.getOperator()
-                .map(OperatorSession::windowDisplay)
+                .map(OperatorSession::getWindowNo)
                 .filter(s -> !s.isBlank())
                 .orElse("");
         String operatorName = t.getOperator()
@@ -293,7 +301,7 @@ public class PassengerDisplayView implements Initializable {
         utsClass.setText(t.getTravelClass().isBlank() ? "—" : t.getTravelClass());
         utsFare.setText(formatFareRupee(t.getFare()));
         utsTrainType.setText(t.getTrainType().isBlank() ? "—" : TrainTypeField.display(t.getTrainType()));
-        utsPayMode.setText(t.getPaymentGw().isBlank() ? "—" : t.getPaymentGw());
+        utsPayMode.setText(t.getPayMode().isBlank() ? "—" : t.getPayMode());
         utsTxnType.setText(t.getTxnType().isBlank() ? "—" : TxnTypeField.display(t.getTxnType()));
         utsOperator.setText(dash(operatorName));
 
@@ -305,17 +313,16 @@ public class PassengerDisplayView implements Initializable {
         setUts(designUtsAdult, t.getAdult(), UNSET_SHORT);
         setUts(designUtsChild, t.getChild(), UNSET_SHORT);
         setUts(designUtsClass, t.getTravelClass(), UNSET_SHORT);
-        if (designUtsFare != null) {
-            String plain = formatFarePlain(t.getFare());
-            designUtsFare.setText(plain.isBlank() ? UNSET_FARE : plain);
-        }
+        setUts(designUtsFare, formatFareWhole(t.getFare()), UNSET_SHORT);
         setUts(designUtsTrainType, t.getTrainType().isBlank() ? "" : TrainTypeField.display(t.getTrainType()), UNSET_TEXT);
-        setUts(designUtsPayMode, t.getPaymentGw(), UNSET_TEXT);
+        setUts(designUtsPayMode, t.getPayMode(), UNSET_TEXT);
         setUts(designUtsTxnType, t.getTxnType().isBlank() ? "" : TxnTypeField.display(t.getTxnType()), UNSET_TEXT);
-        setUts(designUtsOperatorName, operatorName, "");
+        setUts(designUtsOperator, operatorName, UNSET_TEXT);
+        setUts(designUtsPaymentGw, t.getPaymentGw(), "");
 
         bindQr(utsQrImage, utsQrPlaceholder, qrImage);
         bindQr(designUtsQrImage, designUtsQrPlaceholder, qrImage);
+        setScanHintShown(qrImage != null);
         footerLastUpdated.setText("Last updated: " + LocalDateTime.now().format(LAST_UPDATED_FMT));
     }
 
@@ -692,8 +699,47 @@ public class PassengerDisplayView implements Initializable {
         setUts(designUtsTrainType, "", UNSET_TEXT);
         setUts(designUtsPayMode, "", UNSET_TEXT);
         setUts(designUtsTxnType, "", UNSET_TEXT);
-        setUts(designUtsOperatorName, "", "");
+        setUts(designUtsOperator, "", UNSET_TEXT);
+        setUts(designUtsPaymentGw, "", "");
         bindQr(designUtsQrImage, designUtsQrPlaceholder, null);
+        setScanHintShown(false);
+    }
+
+    private void initScanHintBlink() {
+        if (designUtsScanHint == null) {
+            return;
+        }
+        scanHintBlink = new javafx.animation.Timeline(
+                new javafx.animation.KeyFrame(javafx.util.Duration.ZERO,
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 1.0)),
+                new javafx.animation.KeyFrame(javafx.util.Duration.millis(500),
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 1.0)),
+                new javafx.animation.KeyFrame(javafx.util.Duration.millis(501),
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 0.0)),
+                new javafx.animation.KeyFrame(javafx.util.Duration.millis(1000),
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 0.0))
+        );
+        scanHintBlink.setCycleCount(javafx.animation.Animation.INDEFINITE);
+    }
+
+    /** Spec note 1: the banner shows (and blinks) only when CRIS sent a QR. */
+    private void setScanHintShown(boolean show) {
+        if (designUtsScanHint == null) {
+            return;
+        }
+        designUtsScanHint.setVisible(show);
+        designUtsScanHint.setManaged(show);
+        if (scanHintBlink == null) {
+            return;
+        }
+        if (show) {
+            if (scanHintBlink.getStatus() != javafx.animation.Animation.Status.RUNNING) {
+                scanHintBlink.playFromStart();
+            }
+        } else {
+            scanHintBlink.stop();
+            designUtsScanHint.setOpacity(1.0);
+        }
     }
 
     private static void setUts(Label label, String value, String unset) {
@@ -824,6 +870,15 @@ public class PassengerDisplayView implements Initializable {
         } catch (NumberFormatException ex) {
             return "₹ " + trimmed;
         }
+    }
+
+    /** UTS fare as sent: {@code 160}, not {@code 160.00}; paise only when present. */
+    private static String formatFareWhole(String fare) {
+        String plain = formatFarePlain(fare);
+        if (plain.endsWith(".00")) {
+            return plain.substring(0, plain.length() - 3);
+        }
+        return plain;
     }
 
     private static String formatFarePlain(String fare) {

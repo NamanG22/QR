@@ -316,6 +316,30 @@
     -fx-alignment: TOP_RIGHT;
 }
 
+/* UTS header: operator names run to 25 characters, so this block is wider than Terminal/Window. */
+.pv-design-uts-operator {
+    -fx-pref-width: 11cm;
+    -fx-min-width: 11cm;
+    -fx-max-width: 11cm;
+}
+
+/* UTS QR cell: the "Scan QR" banner sits above the QR when a code 22 QR is shown. */
+.pv-design-uts-qr-cell {
+    -fx-spacing: 1mm;
+    -fx-alignment: CENTER;
+}
+
+.pv-design-uts-scan-hint {
+    -fx-font-family: "Playfair Display Black", "Georgia", serif;
+    -fx-font-size: 4.5mm;
+    -fx-font-weight: 700;
+    -fx-text-fill: #e00000;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-wrap-text: true;
+    -fx-max-width: 8.8cm;
+}
+
 .pv-design-uts-header-left {
     -fx-padding: 0 0 0 2mm;
     -fx-spacing: 3mm;

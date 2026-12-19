@@ -3,7 +3,9 @@ package com.railway.qfrds;
 import java.util.Optional;
 
 /**
- * Cancellation refund (command 14): {@code CANC} + {@code RFND} + 5-digit amount.
+ * Cancellation refund (command 14): {@code CANC} + {@code RFND} + amount.
+ * The amount is normally zero-padded to 5 digits ({@code CANCRFND00790}); an unpadded amount
+ * ({@code CANCRFND790}) and colons between the parts are also accepted.
  */
 public final class CancellationRefund {
 
@@ -35,17 +37,22 @@ public final class CancellationRefund {
     }
 
     public static Optional<CancellationRefund> unpack(String data) {
-        if (data == null || data.length() != 13) {
+        if (data == null) {
             return Optional.empty();
         }
-        String code = data.substring(0, 4);
-        String type = data.substring(4, 8);
-        String amount = data.substring(8, 13);
+        String compact = data.replace(":", "").replace(" ", "");
+        if (compact.length() < 9 || compact.length() > 13) {
+            return Optional.empty();
+        }
+        String code = compact.substring(0, 4);
+        String type = compact.substring(4, 8);
+        String amount = compact.substring(8);
         if (!CommandSet.REFUND_CODE_VALUE.equals(code)
                 || !CommandSet.REFUND_TYPE_VALUE.equals(type)
-                || !amount.matches("\\d{5}")) {
+                || !amount.matches("\\d{1,5}")) {
             return Optional.empty();
         }
-        return Optional.of(new CancellationRefund(code, type, amount));
+        String padded = "0".repeat(CommandSet.REFUND_AMOUNT_DIGITS - amount.length()) + amount;
+        return Optional.of(new CancellationRefund(code, type, padded));
     }
 }

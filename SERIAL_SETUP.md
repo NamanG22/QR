@@ -119,23 +119,24 @@ $2122SBI PAYMENT GATE WAY:^
 
 | Code | Meaning | Notes |
 |------|---------|--------|
-| 00 | Thin Client UTS | `$007thUts:^` |
+| 00 / 11 | Thin Client UTS | `$007thUts:^` (the spec table says 11, its example 00; both accepted) |
 | 01 / 02 / 17–20 | Station | `code:english:hindi` — variable length, not space-padded. 17–20 reserved |
 | 03 | Date (day) | `$03406:^` (data `06:`) |
-| 07 | Type of Train | `$073E:^`. Display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, R=RAJ, D=SHT, M=RMT, H=DHI, J=JAN, P=PRM |
+| 07 | Type of Train | `$0703E:^`. Display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, H=DHI, A=ANT, M=MHS, U=EMU, N=MHE, B=ABS, W=ABE |
 | 12 | Transaction Type | `$1206PLAT:^`. Unknown codes display **INVALID** |
-| 13 | Clear display | `$1303:^` — clears every field on the board |
+| 13 | Clear display | `$1303:^` (blanks before the colon allowed) — clears every field, operator included |
 | 09 | Class | `I` or `II` |
-| 14 | Cancellation Refund | `CANC` + `RFND` + 5-digit amount |
+| 14 | Cancellation Refund | `CANC` + `RFND` + amount, 5-digit padded (unpadded accepted) |
 | 15 | Operator details | `$1534MUKESH KUMAR GARHWAL:NDLS99:99:3:^` (`name:terminal:window:shift:`) |
-| 21 | Payment gateway | `$2122SBI PAYMENT GATE WAY:^` |
-| 22 | QR Code for payment | UPI string, **no** trailing colon; length is three digits (e.g. `201`) |
+| 21 | Payment gateway | `$2122SBI PAYMENT GATE WAY:^` — shown in the Payment Gateway box |
+| 22 | QR Code for payment | UPI string with trailing colon; three-digit length (the spec's `201` that leaves out `^` is accepted). Shown unaltered |
+| 23 | Pay Mode | `$2319FREECHARGE UPI QR:^` — shown in the Pay Mode box |
 
-Transaction codes: SPLC, PLAT, NI, CANC, ST, BPT, SF, JRNY, CARD, MMQT, RRTT, PART.
+Transaction codes: SPLC, PLAT, NI, CANC, ST, BPT, SF, JRNY, CARD, MMQT, RRTT, PART, MR, SMC, RWLT, RWLS, RT, CAB, MOBL.
 
 Refund amount `790` is padded to `00790`.
 
-Code 22 is sent when the supervisor QR field is filled. QR Data must not contain SOT `$` or EOT `^` (colons in `upi://` are allowed).
+Code 22 is sent when the supervisor QR field is filled, and code 23 when Pay Mode is filled. QR Data must not contain SOT `$` or EOT `^` (colons in `upi://` are allowed).
 
 Cancellation refund (amount 790): `$1415CANCRFND00790:^`
 

@@ -12,6 +12,8 @@ public final class CommandSet {
     /** Code 00 — Thin Client UTS. Data is {@code thUts} (on the wire {@code thUts:}). */
     public static final String UTS_CODE = "00";
     public static final String UTS_DATA = "thUts";
+    /** The spec's command table lists Thin Client UTS as code 11 (its example uses 00); both select UTS. */
+    public static final String UTS_CODE_ALT = "11";
 
     /** Code 01 — Source Station. */
     public static final String SOURCE_STATION_CODE = "01";
@@ -40,8 +42,8 @@ public final class CommandSet {
 
     /** Code 07 — Type of Train. Data is one letter plus trailing colon, e.g. {@code E:}. */
     public static final String TRAIN_TYPE_CODE = "07";
-    /** Wire letters: O E S T C R D M H J P. */
-    public static final String TRAIN_TYPE_VALUES = "OESTCRDMHJP";
+    /** Wire letters: O E S T C H A M U N B W. */
+    public static final String TRAIN_TYPE_VALUES = "OESTCHAMUNBW";
 
     /** Code 08 — Fare. Length varies, max 5 digits. */
     public static final String FARE_CODE = "08";
@@ -57,7 +59,7 @@ public final class CommandSet {
     /** Code 13 — Clear display device. Wire example {@code $1303:^}. */
     public static final String CLEAR_CODE = "13";
 
-    /** Code 14 — Cancellation Refund. Data: 4-char code + 4-char type + 5-digit amount. */
+    /** Code 14 — Cancellation Refund. Data: 4-char code + 4-char type + amount (up to 5 digits). */
     public static final String REFUND_CODE = "14";
     public static final String REFUND_CODE_VALUE = "CANC";
     public static final String REFUND_TYPE_VALUE = "RFND";
@@ -79,8 +81,11 @@ public final class CommandSet {
     /** Code 21 — Payment gateway label. Length varies. */
     public static final String PAYMENT_GW_CODE = "21";
 
-    /** Code 22 — QR payload string. No trailing colon; length is three digits when ≥100. */
+    /** Code 22 — QR payload string. Ends with a trailing colon like the other codes; length is three digits. */
     public static final String QR_PAYLOAD_CODE = "22";
+
+    /** Code 23 — Pay Mode label (e.g. {@code CASH}, {@code UPI}, {@code FREECHARGE UPI QR}). Length varies. */
+    public static final String PAY_MODE_CODE = "23";
 
     private CommandSet() {
     }

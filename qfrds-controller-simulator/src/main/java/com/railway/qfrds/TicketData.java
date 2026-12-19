@@ -24,6 +24,7 @@ public final class TicketData {
     private final Optional<OperatorSession> operator;
     private final String paymentGw;
     private final String qrPayload;
+    private final String payMode;
     private final Optional<String> passengerName;
 
     public TicketData(
@@ -52,7 +53,8 @@ public final class TicketData {
                 Optional.empty(),
                 "",
                 "",
-                passengerName
+                passengerName,
+                ""
         );
     }
 
@@ -73,7 +75,8 @@ public final class TicketData {
             Optional<OperatorSession> operator,
             String paymentGw,
             String qrPayload,
-            Optional<String> passengerName
+            Optional<String> passengerName,
+            String payMode
     ) {
         this.ticketType = Objects.requireNonNull(ticketType);
         this.source = Objects.requireNonNull(source);
@@ -91,6 +94,7 @@ public final class TicketData {
         this.operator = operator == null ? Optional.empty() : operator;
         this.paymentGw = paymentGw == null ? "" : paymentGw;
         this.qrPayload = qrPayload == null ? "" : qrPayload;
+        this.payMode = payMode == null ? "" : payMode;
         this.passengerName = Objects.requireNonNull(passengerName);
     }
 
@@ -112,7 +116,8 @@ public final class TicketData {
                 Optional.empty(),
                 "",
                 "",
-                Optional.empty()
+                Optional.empty(),
+                ""
         );
     }
 
@@ -134,8 +139,23 @@ public final class TicketData {
         return new TicketData(
                 ticketType, newSource, newDest, newFare, transactionId, timestampRaw,
                 newDay, newMonth, newAdult, newChild, newTrainType, newTravelClass, newTxnType,
-                newOperator, newPaymentGw, newQrPayload, passengerName
+                newOperator, newPaymentGw, newQrPayload, passengerName, payMode
         );
+    }
+
+    /** Code 23 — Pay Mode label. */
+    public TicketData withPayMode(String value) {
+        return new TicketData(
+                ticketType, source, destination, fare, transactionId, timestampRaw,
+                day, month, adult, child, trainType, travelClass, txnType,
+                operator, paymentGw, qrPayload, passengerName, value
+        );
+    }
+
+    /** Blank UTS ticket that keeps only the operator, terminal and window (spec note 4). */
+    public static TicketData blankUtsKeepingOperator(Optional<OperatorSession> operator) {
+        TicketData blank = blankUts();
+        return operator.map(blank::withOperator).orElse(blank);
     }
 
     public TicketData withSource(StationField station) {
@@ -290,6 +310,10 @@ public final class TicketData {
 
     public String getQrPayload() {
         return qrPayload;
+    }
+
+    public String getPayMode() {
+        return payMode;
     }
 
     public Optional<String> getPassengerName() {

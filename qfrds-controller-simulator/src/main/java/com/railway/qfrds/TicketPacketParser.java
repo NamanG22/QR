@@ -9,8 +9,8 @@ import java.util.Set;
 /**
  * Parses production command frames {@code $<code><Length><Data>^}.
  * <p>
- * UTS commands: 00 select, 01–09 fields, 12 txn type, 13 clear, 14 refund, 15 operator,
- * 17–20 reserved stations, 21 payment GW, 22 QR payload.
+ * UTS commands: 00 (or 11) select, 01–09 fields, 12 txn type, 13 clear, 14 refund, 15 operator,
+ * 17–20 reserved stations, 21 payment GW, 22 QR payload, 23 pay mode.
  * Unknown codes still parse as legacy {@code KEY=value} until specified.
  * </p>
  */
@@ -41,6 +41,7 @@ public final class TicketPacketParser {
         DEST_STATION_3,
         PAYMENT_GW,
         QR_PAYLOAD,
+        PAY_MODE,
         TICKET
     }
 
@@ -148,6 +149,10 @@ public final class TicketPacketParser {
             return new ParseResult(Kind.QR_PAYLOAD, Optional.empty(), Optional.empty(), Optional.of(payload), Optional.empty());
         }
 
+        public static ParseResult payMode(String payMode) {
+            return new ParseResult(Kind.PAY_MODE, Optional.empty(), Optional.empty(), Optional.of(payMode), Optional.empty());
+        }
+
         public static ParseResult ticket(TicketData data) {
             return new ParseResult(Kind.TICKET, Optional.of(data), Optional.empty(), Optional.empty(), Optional.empty());
         }
@@ -194,9 +199,9 @@ public final class TicketPacketParser {
         String code = unwrapped.code();
         String data = unwrapped.data();
 
-        if (CommandSet.UTS_CODE.equals(code)) {
-            if (!CommandSet.UTS_DATA.equalsIgnoreCase(data)) {
-                return ParseResult.fail("code 00 (Thin Client UTS) expected data thUts");
+        if (CommandSet.UTS_CODE.equals(code) || CommandSet.UTS_CODE_ALT.equals(code)) {
+            if (!CommandSet.UTS_DATA.equalsIgnoreCase(data.trim())) {
+                return ParseResult.fail("code " + code + " (Thin Client UTS) expected data thUts");
             }
             return ParseResult.utsSelect();
         }
@@ -229,7 +234,7 @@ public final class TicketPacketParser {
         if (CommandSet.TRAIN_TYPE_CODE.equals(code)) {
             return TrainTypeField.unpack(data)
                     .map(ParseResult::trainType)
-                    .orElseGet(() -> ParseResult.fail("code 07 (Type of Train) expected O/E/S/T/C/R/D/M/H/J/P"));
+                    .orElseGet(() -> ParseResult.fail("code 07 (Type of Train) expected O/E/S/T/C/H/A/M/U/N/B/W"));
         }
         if (CommandSet.FARE_CODE.equals(code)) {
             return FareField.unpack(data)
@@ -247,15 +252,15 @@ public final class TicketPacketParser {
                     .orElseGet(() -> ParseResult.fail("code 12 (Transaction Type) expected a transaction code"));
         }
         if (CommandSet.CLEAR_CODE.equals(code)) {
-            if (!data.isEmpty()) {
+            if (!data.isBlank()) {
                 return ParseResult.fail("code 13 (Clear) expected empty data");
             }
             return ParseResult.clearDisplay();
         }
         if (CommandSet.REFUND_CODE.equals(code)) {
             return CancellationRefund.unpack(data)
-                    .map(r -> ParseResult.refund(data))
-                    .orElseGet(() -> ParseResult.fail("code 14 (Cancellation Refund) expected CANC+RFND+5-digit amount"));
+                    .map(r -> ParseResult.refund(r.pack()))
+                    .orElseGet(() -> ParseResult.fail("code 14 (Cancellation Refund) expected CANC+RFND+amount (up to 5 digits)"));
         }
         if (CommandSet.OPERATOR_CODE.equals(code)) {
             return OperatorSession.unpack(data)
@@ -284,7 +289,13 @@ public final class TicketPacketParser {
             if (data.isBlank()) {
                 return ParseResult.fail("code 22 (QR Code) expected non-empty QR payload");
             }
-            return ParseResult.qrPayload(data);
+            return ParseResult.qrPayload(data.trim());
+        }
+        if (CommandSet.PAY_MODE_CODE.equals(code)) {
+            if (data.isBlank()) {
+                return ParseResult.fail("code 23 (Pay Mode) expected non-empty data");
+            }
+            return ParseResult.payMode(data.trim());
         }
 
         return parseLegacyTicket(unwrapped);

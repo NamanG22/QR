@@ -8,8 +8,10 @@ import java.util.Optional;
  * Production UTS envelope: {@code $}<2-digit code>{@code <Length><Data>^}.
  * <p>
  * There is no colon between code, length, and data. {@code Data} uses {@code :} as a
- * field separator and usually ends with a trailing colon (code 22 QR is the exception).
+ * field separator and ends with a trailing colon.
  * {@code Length} is the UTF-8 byte length of {@code Data} plus EOT (i.e. {@code Data^}).
+ * On receive, a Length that leaves out EOT (the spec's code 22 example) or that counts
+ * characters instead of bytes is also accepted.
  * PRS uses a separate SOH/STX/ETX envelope ({@link PrsFrame}).
  * </p>
  */
@@ -42,7 +44,7 @@ public final class CommandFrame {
         }
         boolean qr = "22".equals(code);
         String payload = data;
-        if (!qr && !payload.endsWith(String.valueOf(SEP))) {
+        if (!payload.endsWith(String.valueOf(SEP))) {
             payload = payload + SEP;
         }
         int length = (payload + EOT).getBytes(StandardCharsets.UTF_8).length;
@@ -71,17 +73,40 @@ public final class CommandFrame {
         if (trimmed.length() < 4 || trimmed.charAt(0) != SOT || trimmed.charAt(trimmed.length() - 1) != EOT) {
             return Optional.empty();
         }
-        if ("$1303:^".equals(trimmed) || "$1302:^".equals(trimmed) || "$132:^".equals(trimmed)) {
+        if (CLEAR_FRAME.matcher(trimmed).matches()) {
             return Optional.of(new Unwrapped("13", ""));
         }
-        Optional<Unwrapped> production = unwrapProduction(trimmed);
+        Optional<Unwrapped> production = unwrapProduction(trimmed, false);
+        if (production.isEmpty()) {
+            production = unwrapProduction(trimmed, true);
+        }
         if (production.isPresent()) {
             return production;
         }
         return unwrapLegacy(trimmed);
     }
 
-    private static Optional<Unwrapped> unwrapProduction(String trimmed) {
+    /** Code 13 with any length digits and blank data, e.g. {@code $1303:^} or the spec's {@code $1303  :^}. */
+    private static final java.util.regex.Pattern CLEAR_FRAME =
+            java.util.regex.Pattern.compile("\\$13\\d{0,2}\\s*:?\\^");
+
+    /**
+     * Strict: Length equals UTF-8 bytes of {@code Data^}. Lenient: Length leaves out EOT, or counts
+     * characters instead of bytes (seen in the spec's code 22 example and possible for Hindi names).
+     */
+    private static boolean lengthMatches(int declared, String suffix, boolean lenient) {
+        int bytes = suffix.getBytes(StandardCharsets.UTF_8).length;
+        if (declared == bytes) {
+            return true;
+        }
+        if (!lenient) {
+            return false;
+        }
+        int chars = suffix.codePointCount(0, suffix.length());
+        return declared == bytes - 1 || declared == chars || declared == chars - 1;
+    }
+
+    private static Optional<Unwrapped> unwrapProduction(String trimmed, boolean lenient) {
         String code = trimmed.substring(1, 3);
         if (!code.matches("\\d{2}")) {
             return Optional.empty();
@@ -99,8 +124,8 @@ public final class CommandFrame {
                 break;
             }
             String suffix = rest.substring(digits);
-            int actual = suffix.getBytes(StandardCharsets.UTF_8).length;
-            if (declared != actual || suffix.isEmpty() || suffix.charAt(suffix.length() - 1) != EOT) {
+            if (suffix.isEmpty() || suffix.charAt(suffix.length() - 1) != EOT
+                    || !lengthMatches(declared, suffix, lenient)) {
                 continue;
             }
             String data = suffix.substring(0, suffix.length() - 1);

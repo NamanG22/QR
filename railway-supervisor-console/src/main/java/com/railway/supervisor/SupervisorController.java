@@ -99,6 +99,8 @@ public class SupervisorController {
     @FXML
     private TextField qrPayloadField;
     @FXML
+    private TextField payModeField;
+    @FXML
     private Label transactionLabel;
     @FXML
     private TextField transactionField;
@@ -192,12 +194,13 @@ public class SupervisorController {
                 "S — SUP",
                 "T — MMT",
                 "C — COM",
-                "R — RAJ",
-                "D — SHT",
-                "M — RMT",
                 "H — DHI",
-                "J — JAN",
-                "P — PRM"
+                "A — ANT",
+                "M — MHS",
+                "U — EMU",
+                "N — MHE",
+                "B — ABS",
+                "W — ABE"
         );
         trainTypeCombo.setValue("E — M/E");
         classCombo.getItems().setAll("I", "II");
@@ -210,6 +213,7 @@ public class SupervisorController {
         windowField.setText("99");
         shiftField.setText("3");
         paymentGwField.setText("SBI PAYMENT GATE WAY");
+        payModeField.setText("UPI QR");
         qrPayloadField.setText(
                 "upi://pay?pa=abc@sbi&pn=test&mc=&tr=ref000003&tn=&am=1&cu=INR&url=&mode=05&purpose=03&orgid=159002&sign=MEUCIFaORLs4mJLK7pSkb5eP69d5Xd6LstvC6xJjSXeQO9HvAiEAZh7T/OYWhaPmraL4VsY6RkVXaBq+Hel2iRewCOARItf=");
         prsTrainField.setText("12420");
@@ -307,6 +311,7 @@ public class SupervisorController {
         OperatorSession operatorPacked = null;
         String paymentGwPacked = null;
         String qrPayloadPacked = null;
+        String payModePacked = null;
         String farePacked = fare;
 
         if (src.isEmpty() || dst.isEmpty()) {
@@ -347,7 +352,7 @@ public class SupervisorController {
             trainPacked = TrainTypeField.pack(trainTypeCombo.getValue()).orElse(null);
             if (trainPacked == null) {
                 showAlert(Alert.AlertType.ERROR, "Validation",
-                        "Type of Train must be O, E, S, T, C, R, D, M, H, J, or P.");
+                        "Type of Train must be O, E, S, T, C, H, A, M, U, N, B, or W.");
                 return;
             }
             farePacked = FareField.pack(fare).orElse(null);
@@ -377,13 +382,17 @@ public class SupervisorController {
                 return;
             }
             paymentGwPacked = trimOrEmpty(paymentGwField.getText());
-            qrPayloadPacked = UpiQueryAmount.overlayFare(trimOrEmpty(qrPayloadField.getText()), fare);
-            if (!qrPayloadPacked.equals(trimOrEmpty(qrPayloadField.getText()))) {
-                qrPayloadField.setText(qrPayloadPacked);
-            }
+            payModePacked = trimOrEmpty(payModeField.getText());
+            // The QR comes signed from the payment side, so it is sent exactly as entered.
+            qrPayloadPacked = trimOrEmpty(qrPayloadField.getText());
             if (qrPayloadPacked.indexOf(CommandFrame.EOT) >= 0 || qrPayloadPacked.indexOf(CommandFrame.SOT) >= 0) {
                 showAlert(Alert.AlertType.ERROR, "Validation",
                         "QR payload cannot contain SOT $ or EOT ^.");
+                return;
+            }
+            if (payModePacked.indexOf(CommandFrame.EOT) >= 0 || payModePacked.indexOf(CommandFrame.SOT) >= 0) {
+                showAlert(Alert.AlertType.ERROR, "Validation",
+                        "Pay Mode cannot contain SOT $ or EOT ^.");
                 return;
             }
         }
@@ -405,7 +414,8 @@ public class SupervisorController {
                 txnTypePacked,
                 operatorPacked,
                 paymentGwPacked,
-                qrPayloadPacked
+                qrPayloadPacked,
+                payModePacked
         );
         java.util.List<String> frames = PacketBuilder.buildFrames(data, ts);
 

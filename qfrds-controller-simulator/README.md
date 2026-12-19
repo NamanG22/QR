@@ -82,13 +82,11 @@ $1534MUKESH KUMAR GARHWAL:NDLS99:99:3:^
 $2122SBI PAYMENT GATE WAY:^
 ```
 
-Train type display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, R=RAJ, D=SHT, M=RMT, H=DHI, J=JAN, P=PRM. Unknown transaction codes show **INVALID**. Codes **17–20** are reserved. Clear (`$1303:^`) blanks every field. Refund: `$1415CANCRFND00790:^`. QR (code 22) has a 3-digit length and no trailing colon.
+Train type display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, H=DHI, A=ANT, M=MHS, U=EMU, N=MHE, B=ABS, W=ABE. Unknown transaction codes show **INVALID**. Codes **17–20** are reserved. Clear (`$1303:^`) blanks every field, operator included. Refund: `$1415CANCRFND00790:^`. QR (code 22) has a 3-digit length and a trailing colon; it is shown exactly as received. Pay Mode is code 23 (`$2319FREECHARGE UPI QR:^`).
 
-QR payload embedded in the QR matrix:
+The UTS QR and the blinking "Scan QR code to Pay via any UPI app" banner appear only when code 22 arrives. After 5 minutes without a ticket command the board is flushed except operator, terminal and window.
 
-```text
-TXN=<txn>|FARE=<fare>|SRC=<src>|DST=<dst>|TS=<timestamp>[|PNAME=<name>]
-```
+Legacy `KEY=value` tickets only: the QR is `TXN=<txn>|FARE=<fare>|SRC=<src>|DST=<dst>|TS=<timestamp>[|PNAME=<name>]`, or a UPI link when `QFRDS_UPI_VPA` is set (there is no built-in UPI ID).
 
 ## Behaviour
 
