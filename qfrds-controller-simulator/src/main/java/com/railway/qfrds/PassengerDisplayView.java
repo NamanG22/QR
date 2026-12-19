@@ -605,11 +605,10 @@ public class PassengerDisplayView implements Initializable {
         designBoard.setManaged(true);
         setWrapVisible(designPrsWrap, !uts);
         setWrapVisible(designUtsWrap, uts);
-        // TEMP (CRIS link debugging): keep the status bar visible on the design board. Restore after.
-        // if (passengerFooter != null) {
-        //     passengerFooter.setVisible(false);
-        //     passengerFooter.setManaged(false);
-        // }
+        if (passengerFooter != null) {
+            passengerFooter.setVisible(false);
+            passengerFooter.setManaged(false);
+        }
         updateDesignBoxScale();
     }
 
