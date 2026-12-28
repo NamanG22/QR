@@ -589,6 +589,11 @@ public class PassengerDisplayView implements Initializable {
         }
     }
 
+    /** True while the UTS board (not PRS) is on screen. */
+    public boolean isUtsShown() {
+        return designUtsWrap != null && designUtsWrap.isVisible();
+    }
+
     public void clearDisplay() {
         clearAll();
     }

@@ -84,6 +84,8 @@ $2122SBI PAYMENT GATE WAY:^
 
 Train type display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, H=DHI, A=ANT, M=MHS, U=EMU, N=MHE, B=ABS, W=ABE. Unknown transaction codes show **INVALID**. Codes **17–20** are reserved. Clear (`$1303:^`) blanks every field. Refund: `$1415CANCRFND00790:^`. QR (code 22) has a 3-digit length and no trailing colon.
 
+After 5 minutes without a valid UTS command, the UTS screen clears except operator, terminal and window. PRS tickets are not cleared.
+
 UTS shows a QR only when code 22 arrives; there is no built-in UPI ID. Legacy `KEY=value` tickets use this QR text, or a UPI link when `QFRDS_UPI_VPA` is set:
 
 ```text

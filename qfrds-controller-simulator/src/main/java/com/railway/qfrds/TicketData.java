@@ -152,6 +152,12 @@ public final class TicketData {
         );
     }
 
+    /** Blank UTS ticket that keeps only the operator, terminal and window (spec note 4). */
+    public static TicketData blankUtsKeepingOperator(Optional<OperatorSession> operator) {
+        TicketData blank = blankUts();
+        return operator.map(blank::withOperator).orElse(blank);
+    }
+
     public TicketData withSource(StationField station) {
         return copy(Optional.of(station), destination, fare, day, month, adult, child, trainType, travelClass, txnType,
                 operator, paymentGw, qrPayload);

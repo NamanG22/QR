@@ -26,9 +26,14 @@ public final class DisplayController {
     private TicketData utsTicket = TicketData.blankUts();
     private PrsTdrc prsTicket = PrsTdrc.blank();
 
+    /** Spec note 4: after 5 minutes without a UTS command, flush all but operator, terminal and window. */
+    private static final javafx.util.Duration UTS_IDLE_FLUSH = javafx.util.Duration.minutes(5);
+    private final javafx.animation.PauseTransition utsIdleTimer = new javafx.animation.PauseTransition(UTS_IDLE_FLUSH);
+
     public DisplayController(ControllerStatusView statusView, PassengerDisplayView passengerView) {
         this.statusView = Objects.requireNonNull(statusView, "statusView");
         this.passengerView = Objects.requireNonNull(passengerView, "passengerView");
+        utsIdleTimer.setOnFinished(e -> flushIdleUts());
     }
 
     /**
@@ -62,6 +67,17 @@ public final class DisplayController {
         );
         sync.setCycleCount(javafx.animation.Animation.INDEFINITE);
         sync.play();
+    }
+
+    /** Drops the idle UTS ticket. A PRS ticket on screen is left alone. JavaFX thread only. */
+    private void flushIdleUts() {
+        utsTicket = TicketData.blankUtsKeepingOperator(utsTicket.getOperator());
+        if (!passengerView.isUtsShown()) {
+            return;
+        }
+        passengerView.applyTicketUpdate(utsTicket, null);
+        statusView.setQrGenerationStatus("—");
+        statusView.appendLog(LogFormatter.ts("No UTS activity for 5 minutes — ticket cleared (operator kept)"));
     }
 
     public void shutdown() {
@@ -224,6 +240,7 @@ public final class DisplayController {
             return;
         }
 
+        utsIdleTimer.playFromStart();
         TicketPacketParser.Kind kind = result.getKind().orElse(null);
         if (kind == TicketPacketParser.Kind.UTS_SELECT) {
             utsTicket = TicketData.blankUts();
