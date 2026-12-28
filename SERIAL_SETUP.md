@@ -124,7 +124,7 @@ $2122SBI PAYMENT GATE WAY:^
 | 03 | Date (day) | `$03406:^` (data `06:`) |
 | 07 | Type of Train | `$073E:^`. Display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, R=RAJ, D=SHT, M=RMT, H=DHI, J=JAN, P=PRM |
 | 12 | Transaction Type | `$1206PLAT:^`. Unknown codes display **INVALID** |
-| 13 | Clear display | `$1303:^` — clears every field on the board |
+| 13 | Clear display | `$1303 :^` (as in the spec) or `$1303:^` — clears every field on the board |
 | 09 | Class | `I` or `II` |
 | 14 | Cancellation Refund | `CANC` + `RFND` + 5-digit amount |
 | 15 | Operator details | `$1534MUKESH KUMAR GARHWAL:NDLS99:99:3:^` (`name:terminal:window:shift:`) |

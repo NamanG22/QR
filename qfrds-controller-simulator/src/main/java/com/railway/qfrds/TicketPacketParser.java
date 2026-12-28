@@ -252,7 +252,8 @@ public final class TicketPacketParser {
                     .orElseGet(() -> ParseResult.fail("code 12 (Transaction Type) expected a transaction code"));
         }
         if (CommandSet.CLEAR_CODE.equals(code)) {
-            if (!data.isEmpty()) {
+            // The spec sends one blank as data ($1303 :^); $1303:^ arrives here as empty.
+            if (!data.isBlank()) {
                 return ParseResult.fail("code 13 (Clear) expected empty data");
             }
             return ParseResult.clearDisplay();
