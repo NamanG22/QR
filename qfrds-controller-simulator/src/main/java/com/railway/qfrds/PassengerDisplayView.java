@@ -307,10 +307,8 @@ public class PassengerDisplayView implements Initializable {
         setUts(designUtsAdult, t.getAdult(), UNSET_SHORT);
         setUts(designUtsChild, t.getChild(), UNSET_SHORT);
         setUts(designUtsClass, t.getTravelClass(), UNSET_SHORT);
-        if (designUtsFare != null) {
-            String plain = formatFarePlain(t.getFare());
-            designUtsFare.setText(plain.isBlank() ? UNSET_FARE : plain);
-        }
+        // As CRIS sent it: 160 stays 160, not 160.00.
+        setUts(designUtsFare, t.getFare(), UNSET_FARE);
         setUts(designUtsTrainType, t.getTrainType().isBlank() ? "" : TrainTypeField.display(t.getTrainType()), UNSET_TEXT);
         setUts(designUtsPayMode, t.getPayMode(), UNSET_TEXT);
         setUts(designUtsPaymentGw, t.getPaymentGw(), "");
