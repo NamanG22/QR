@@ -178,6 +178,8 @@ public class PassengerDisplayView implements Initializable {
     @FXML
     private ImageView prsQrImage;
     @FXML
+    private Label designPrsScanHint;
+    @FXML
     private StackPane designQrPlaceholder;
     @FXML
     private ImageView designQrImage;
@@ -228,8 +230,9 @@ public class PassengerDisplayView implements Initializable {
     @FXML
     private ImageView designUtsQrImage;
 
-    /** Blinks the "Scan QR code to Pay" banner while a code 22 QR is on screen. */
-    private javafx.animation.Timeline scanHintBlink;
+    /** Blink the "Scan QR code to Pay" banners while a CRIS QR is on screen. */
+    private javafx.animation.Timeline utsScanHintBlink;
+    private javafx.animation.Timeline prsScanHintBlink;
 
     @FXML
     private Label footerLastUpdated;
@@ -250,7 +253,8 @@ public class PassengerDisplayView implements Initializable {
         Tooltip.install(prsLogoPlaceholder, new Tooltip("Indian Railways Logo"));
         initPassengerTable();
         initDesignPaxSheet();
-        initScanHintBlink();
+        utsScanHintBlink = blinkTimeline(designUtsScanHint);
+        prsScanHintBlink = blinkTimeline(designPrsScanHint);
         clearAll();
         bindDesignBoxToScreen();
         setLinkStatus("—", false, false, 0, "starting");
@@ -323,7 +327,7 @@ public class PassengerDisplayView implements Initializable {
 
         bindQr(utsQrImage, utsQrPlaceholder, qrImage);
         bindQr(designUtsQrImage, designUtsQrPlaceholder, qrImage);
-        setScanHintShown(qrImage != null);
+        setScanHintShown(designUtsScanHint, utsScanHintBlink, qrImage != null);
         footerLastUpdated.setText("Last updated: " + LocalDateTime.now().format(LAST_UPDATED_FMT));
     }
 
@@ -438,7 +442,7 @@ public class PassengerDisplayView implements Initializable {
         setUts(designOperatorName, "", "");
         setPayStatus("");
         clearDesignPax();
-        bindQr(designQrImage, designQrPlaceholder, null);
+        bindPrsQr(null);
         clearDesignUtsValues();
     }
 
@@ -470,6 +474,7 @@ public class PassengerDisplayView implements Initializable {
     private void bindPrsQr(WritableImage qrImage) {
         bindQr(prsQrImage, prsQrPlaceholder, qrImage);
         bindQr(designQrImage, designQrPlaceholder, qrImage);
+        setScanHintShown(designPrsScanHint, prsScanHintBlink, qrImage != null);
     }
 
     private static String dash(String value) {
@@ -704,44 +709,51 @@ public class PassengerDisplayView implements Initializable {
         setUts(designUtsTxnType, "", UNSET_TEXT);
         setUts(designUtsOperatorName, "", "");
         bindQr(designUtsQrImage, designUtsQrPlaceholder, null);
-        setScanHintShown(false);
+        setScanHintShown(designUtsScanHint, utsScanHintBlink, false);
     }
 
-    private void initScanHintBlink() {
-        if (designUtsScanHint == null) {
-            return;
+    /** On for half a second, off for half a second. */
+    private static javafx.animation.Timeline blinkTimeline(Label label) {
+        if (label == null) {
+            return null;
         }
-        scanHintBlink = new javafx.animation.Timeline(
+        javafx.animation.Timeline blink = new javafx.animation.Timeline(
                 new javafx.animation.KeyFrame(javafx.util.Duration.ZERO,
-                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 1.0)),
+                        new javafx.animation.KeyValue(label.opacityProperty(), 1.0)),
                 new javafx.animation.KeyFrame(javafx.util.Duration.millis(500),
-                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 1.0)),
+                        new javafx.animation.KeyValue(label.opacityProperty(), 1.0)),
                 new javafx.animation.KeyFrame(javafx.util.Duration.millis(501),
-                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 0.0)),
+                        new javafx.animation.KeyValue(label.opacityProperty(), 0.0)),
                 new javafx.animation.KeyFrame(javafx.util.Duration.millis(1000),
-                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 0.0))
+                        new javafx.animation.KeyValue(label.opacityProperty(), 0.0))
         );
-        scanHintBlink.setCycleCount(javafx.animation.Animation.INDEFINITE);
+        blink.setCycleCount(javafx.animation.Animation.INDEFINITE);
+        return blink;
     }
 
     /** Spec note 1: the banner shows (and blinks) only when CRIS sent a QR. */
-    private void setScanHintShown(boolean show) {
-        if (designUtsScanHint == null) {
+    private static void setScanHintShown(Label label, javafx.animation.Timeline blink, boolean show) {
+        if (label == null) {
             return;
         }
-        designUtsScanHint.setVisible(show);
-        designUtsScanHint.setManaged(show);
-        if (scanHintBlink == null) {
+        label.setVisible(show);
+        label.setManaged(show);
+        if (blink == null) {
             return;
         }
         if (show) {
-            if (scanHintBlink.getStatus() != javafx.animation.Animation.Status.RUNNING) {
-                scanHintBlink.playFromStart();
+            if (blink.getStatus() != javafx.animation.Animation.Status.RUNNING) {
+                blink.playFromStart();
             }
         } else {
-            scanHintBlink.stop();
-            designUtsScanHint.setOpacity(1.0);
+            blink.stop();
+            label.setOpacity(1.0);
         }
+    }
+
+    /** Stops asking the passenger to scan once PRS reports the payment as successful. JavaFX thread only. */
+    public void hidePrsScanHint() {
+        setScanHintShown(designPrsScanHint, prsScanHintBlink, false);
     }
 
     private static void setUts(Label label, String value, String unset) {

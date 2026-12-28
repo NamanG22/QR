@@ -182,6 +182,9 @@ public final class DisplayController {
             }
         }
         passengerView.applyPrsUpdate(prsTicket, qrImage);
+        if (success) {
+            passengerView.hidePrsScanHint();
+        }
         statusView.pulseDisplayPipelineLed();
     }
 

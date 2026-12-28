@@ -323,13 +323,13 @@
     -fx-alignment: TOP_RIGHT;
 }
 
-/* UTS QR cell: the "Scan QR" banner sits above the QR when a code 22 QR is shown. */
-.pv-design-uts-qr-cell {
+/* UTS and PRS QR cell: the "Scan QR" banner sits above the QR when CRIS sent one. */
+.pv-design-qr-cell {
     -fx-spacing: 1mm;
     -fx-alignment: CENTER;
 }
 
-.pv-design-uts-scan-hint {
+.pv-design-scan-hint {
     -fx-font-family: "Playfair Display Black", "Georgia", serif;
     -fx-font-size: 4.5mm;
     -fx-font-weight: 700;
