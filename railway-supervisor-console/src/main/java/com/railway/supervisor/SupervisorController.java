@@ -194,12 +194,13 @@ public class SupervisorController {
                 "S — SUP",
                 "T — MMT",
                 "C — COM",
-                "R — RAJ",
-                "D — SHT",
-                "M — RMT",
                 "H — DHI",
-                "J — JAN",
-                "P — PRM"
+                "A — ANT",
+                "M — MHS",
+                "U — EMU",
+                "N — MHE",
+                "B — ABS",
+                "W — ABE"
         );
         trainTypeCombo.setValue("E — M/E");
         classCombo.getItems().setAll("I", "II");
@@ -351,7 +352,7 @@ public class SupervisorController {
             trainPacked = TrainTypeField.pack(trainTypeCombo.getValue()).orElse(null);
             if (trainPacked == null) {
                 showAlert(Alert.AlertType.ERROR, "Validation",
-                        "Type of Train must be O, E, S, T, C, R, D, M, H, J, or P.");
+                        "Type of Train must be O, E, S, T, C, H, A, M, U, N, B, or W.");
                 return;
             }
             farePacked = FareField.pack(fare).orElse(null);

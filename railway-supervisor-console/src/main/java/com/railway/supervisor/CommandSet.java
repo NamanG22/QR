@@ -40,8 +40,8 @@ public final class CommandSet {
 
     /** Code 07 — Type of Train. Data is one letter plus trailing colon, e.g. {@code E:}. */
     public static final String TRAIN_TYPE_CODE = "07";
-    /** Wire letters: O E S T C R D M H J P. */
-    public static final String TRAIN_TYPE_VALUES = "OESTCRDMHJP";
+    /** Wire letters: O E S T C H A M U N B W. */
+    public static final String TRAIN_TYPE_VALUES = "OESTCHAMUNBW";
 
     /** Code 08 — Fare. Length varies, max 5 digits. */
     public static final String FARE_CODE = "08";

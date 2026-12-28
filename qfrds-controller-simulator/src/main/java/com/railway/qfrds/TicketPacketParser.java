@@ -234,7 +234,7 @@ public final class TicketPacketParser {
         if (CommandSet.TRAIN_TYPE_CODE.equals(code)) {
             return TrainTypeField.unpack(data)
                     .map(ParseResult::trainType)
-                    .orElseGet(() -> ParseResult.fail("code 07 (Type of Train) expected O/E/S/T/C/R/D/M/H/J/P"));
+                    .orElseGet(() -> ParseResult.fail("code 07 (Type of Train) expected O/E/S/T/C/H/A/M/U/N/B/W"));
         }
         if (CommandSet.FARE_CODE.equals(code)) {
             return FareField.unpack(data)

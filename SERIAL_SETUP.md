@@ -122,7 +122,7 @@ $2122SBI PAYMENT GATE WAY:^
 | 00 | Thin Client UTS | `$007thUts:^` |
 | 01 / 02 / 17–20 | Station | `code:english:hindi` — variable length, not space-padded. 17–20 reserved |
 | 03 | Date (day) | `$03406:^` (data `06:`) |
-| 07 | Type of Train | `$073E:^`. Display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, R=RAJ, D=SHT, M=RMT, H=DHI, J=JAN, P=PRM |
+| 07 | Type of Train | `$073E:^`. Display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, H=DHI, A=ANT, M=MHS, U=EMU, N=MHE, B=ABS, W=ABE |
 | 12 | Transaction Type | `$1206PLAT:^`. Unknown codes display **INVALID** |
 | 13 | Clear display | `$1303 :^` (as in the spec) or `$1303:^` — clears every field on the board |
 | 09 | Class | `I` or `II` |
@@ -132,7 +132,7 @@ $2122SBI PAYMENT GATE WAY:^
 | 22 | QR Code for payment | UPI string, **no** trailing colon; length is three digits (e.g. `201`) |
 | 23 | Pay Mode | `$2319FREECHARGE UPI QR:^` — shown in the Pay Mode box |
 
-Transaction codes: SPLC, PLAT, NI, CANC, ST, BPT, SF, JRNY, CARD, MMQT, RRTT, PART.
+Transaction codes: SPLC, PLAT, NI, CANC, ST, BPT, SF, JRNY, CARD, MMQT, RRTT, PART, MR, SMC, RWLT, RWLS, RT, CAB, MOBL.
 
 Refund amount `790` is padded to `00790`.
 

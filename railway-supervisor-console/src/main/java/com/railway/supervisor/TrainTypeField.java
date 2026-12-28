@@ -39,12 +39,13 @@ public final class TrainTypeField {
             case "S" -> "SUP";
             case "T" -> "MMT";
             case "C" -> "COM";
-            case "R" -> "RAJ";
-            case "D" -> "SHT";
-            case "M" -> "RMT";
             case "H" -> "DHI";
-            case "J" -> "JAN";
-            case "P" -> "PRM";
+            case "A" -> "ANT";
+            case "M" -> "MHS";
+            case "U" -> "EMU";
+            case "N" -> "MHE";
+            case "B" -> "ABS";
+            case "W" -> "ABE";
             default -> code.trim().toUpperCase();
         };
     }

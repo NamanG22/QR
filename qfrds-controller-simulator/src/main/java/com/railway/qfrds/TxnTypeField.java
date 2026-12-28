@@ -24,9 +24,16 @@ public final class TxnTypeField {
         TYPES.put("SF", "SUPERFAST TICKET");
         TYPES.put("JRNY", "JOURNEY");
         TYPES.put("CARD", "I CARD");
-        TYPES.put("MMQT", "MULTI TRT MST-QST");
+        TYPES.put("MMQT", "MULTIRT MST-QST");
         TYPES.put("RRTT", "RAIL/TOURIST");
         TYPES.put("PART", "PARTIAL CANCELLATION");
+        TYPES.put("MR", "MONEY RECEIPT");
+        TYPES.put("SMC", "SMC RECHARGE");
+        TYPES.put("RWLT", "R WALLET TOPUP");
+        TYPES.put("RWLS", "R WALLET SURRENDER");
+        TYPES.put("RT", "RESERVATION SLIP");
+        TYPES.put("CAB", "CAB ROAD TICKET");
+        TYPES.put("MOBL", "MOBILE TKT");
     }
 
     private TxnTypeField() {
