@@ -760,11 +760,6 @@ public class PassengerDisplayView implements Initializable {
         }
     }
 
-    /** Stops asking the passenger to scan once PRS reports the payment as successful. JavaFX thread only. */
-    public void hidePrsScanHint() {
-        setScanHintShown(designPrsScanHint, prsScanHintBlink, false);
-    }
-
     /** English name (or the station code) on top; the Hindi name under it, smaller, when CRIS sends one. */
     private static void setStation(Label english, Label hindi, java.util.Optional<StationField> station) {
         String en = station.map(StationField::displayName).orElse("");

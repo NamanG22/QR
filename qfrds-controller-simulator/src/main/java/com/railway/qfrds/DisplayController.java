@@ -187,6 +187,10 @@ public final class DisplayController {
         statusView.setLastPacketPreview(truncate(PrsFrame.toLog(line), 512));
         refreshPassengerLinkStatus();
         prsTicket = prsTicket.withPaymentText(text);
+        if (success) {
+            // Paid: take the QR (and its scan text) away so nobody scans it again. A new 112 shows a QR again.
+            prsTicket = prsTicket.withQr("", prsTicket.getQrMessage());
+        }
         statusView.setDetectedTicketType("PRS");
         statusView.appendLog(LogFormatter.ts(
                 (success ? "PRS payment success (113): " : "PRS payment fail (114): ") + text));
@@ -198,9 +202,6 @@ public final class DisplayController {
             }
         }
         passengerView.applyPrsUpdate(prsTicket, qrImage);
-        if (success) {
-            passengerView.hidePrsScanHint();
-        }
         statusView.pulseDisplayPipelineLed();
     }
 
