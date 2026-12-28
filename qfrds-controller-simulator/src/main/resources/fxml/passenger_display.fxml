@@ -43,7 +43,7 @@
                                 </VBox>
                                 <VBox alignment="TOP_CENTER" prefWidth="122.0" minWidth="96.0"
                                       styleClass="pv-strip-cell" maxWidth="140.0">
-                                    <Label styleClass="pv-strip-label" text="Windows No."/>
+                                    <Label styleClass="pv-strip-label" text="Window No."/>
                                     <Region styleClass="pv-line-black" prefHeight="2.0" maxWidth="Infinity"/>
                                     <Label fx:id="utsWindowNo" styleClass="pv-strip-value" text=""/>
                                 </VBox>
@@ -834,7 +834,7 @@
                                             <Label fx:id="designUtsTerminalId" styleClass="pv-design-prs-opcode-value" text=""/>
                                         </VBox>
                                         <VBox alignment="TOP_CENTER" styleClass="pv-design-prs-opcode">
-                                            <Label styleClass="pv-design-prs-opcode-label" text="Windows No."/>
+                                            <Label styleClass="pv-design-prs-opcode-label" text="Window No."/>
                                             <Region styleClass="pv-design-prs-opcode-rule"/>
                                             <Label fx:id="designUtsWindowNo" styleClass="pv-design-prs-opcode-value" text=""/>
                                         </VBox>

@@ -35,13 +35,6 @@ public final class OperatorSession {
         return shiftNo;
     }
 
-    public String windowDisplay() {
-        if (windowNo.isBlank()) {
-            return shiftNo.isBlank() ? "" : shiftNo;
-        }
-        return shiftNo.isBlank() ? windowNo : windowNo + "-" + shiftNo;
-    }
-
     public String pack() {
         return operatorName + ":" + terminalId + ":" + windowNo + ":" + shiftNo;
     }

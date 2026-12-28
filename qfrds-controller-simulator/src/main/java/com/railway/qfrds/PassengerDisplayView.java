@@ -286,7 +286,7 @@ public class PassengerDisplayView implements Initializable {
                 .filter(s -> !s.isBlank())
                 .orElseGet(() -> compactTerminalId(t.getTransactionId()));
         String windowNo = t.getOperator()
-                .map(OperatorSession::windowDisplay)
+                .map(OperatorSession::getWindowNo)
                 .filter(s -> !s.isBlank())
                 .orElse("");
         String operatorName = t.getOperator()
