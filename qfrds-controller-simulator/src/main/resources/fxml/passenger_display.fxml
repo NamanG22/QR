@@ -974,16 +974,21 @@
                                             </StackPane>
                                         </HBox>
                                     </VBox>
-                                    <StackPane alignment="CENTER" maxWidth="Infinity"
-                                               styleClass="pv-design-prs-seg-94-span56"
-                                               HBox.hgrow="ALWAYS">
-                                        <StackPane fx:id="designUtsQrPlaceholder" alignment="CENTER"
-                                                   styleClass="pv-design-prs-qr-placeholder">
-                                            <Label styleClass="pv-design-prs-qr-hint" text=""/>
+                                    <VBox alignment="CENTER" maxWidth="Infinity"
+                                          styleClass="pv-design-prs-seg-94-span56,pv-design-uts-qr-cell"
+                                          HBox.hgrow="ALWAYS">
+                                        <Label fx:id="designUtsScanHint" managed="false" visible="false"
+                                               styleClass="pv-design-uts-scan-hint" wrapText="true"
+                                               text="Scan QR code to Pay via any UPI app"/>
+                                        <StackPane alignment="CENTER">
+                                            <StackPane fx:id="designUtsQrPlaceholder" alignment="CENTER"
+                                                       styleClass="pv-design-prs-qr-placeholder">
+                                                <Label styleClass="pv-design-prs-qr-hint" text=""/>
+                                            </StackPane>
+                                            <ImageView fx:id="designUtsQrImage" fitHeight="225.0" fitWidth="225.0"
+                                                       managed="false" preserveRatio="true" smooth="true" visible="false"/>
                                         </StackPane>
-                                        <ImageView fx:id="designUtsQrImage" fitHeight="280.0" fitWidth="280.0"
-                                                   managed="false" preserveRatio="true" smooth="true" visible="false"/>
-                                    </StackPane>
+                                    </VBox>
                                 </HBox>
                                 <HBox styleClass="pv-design-prs-wide-split"
                                       VBox.vgrow="NEVER">

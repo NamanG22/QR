@@ -222,9 +222,14 @@ public class PassengerDisplayView implements Initializable {
     @FXML
     private Label designUtsOperatorName;
     @FXML
+    private Label designUtsScanHint;
+    @FXML
     private StackPane designUtsQrPlaceholder;
     @FXML
     private ImageView designUtsQrImage;
+
+    /** Blinks the "Scan QR code to Pay" banner while a code 22 QR is on screen. */
+    private javafx.animation.Timeline scanHintBlink;
 
     @FXML
     private Label footerLastUpdated;
@@ -245,6 +250,7 @@ public class PassengerDisplayView implements Initializable {
         Tooltip.install(prsLogoPlaceholder, new Tooltip("Indian Railways Logo"));
         initPassengerTable();
         initDesignPaxSheet();
+        initScanHintBlink();
         clearAll();
         bindDesignBoxToScreen();
         setLinkStatus("—", false, false, 0, "starting");
@@ -317,6 +323,7 @@ public class PassengerDisplayView implements Initializable {
 
         bindQr(utsQrImage, utsQrPlaceholder, qrImage);
         bindQr(designUtsQrImage, designUtsQrPlaceholder, qrImage);
+        setScanHintShown(qrImage != null);
         footerLastUpdated.setText("Last updated: " + LocalDateTime.now().format(LAST_UPDATED_FMT));
     }
 
@@ -697,6 +704,44 @@ public class PassengerDisplayView implements Initializable {
         setUts(designUtsTxnType, "", UNSET_TEXT);
         setUts(designUtsOperatorName, "", "");
         bindQr(designUtsQrImage, designUtsQrPlaceholder, null);
+        setScanHintShown(false);
+    }
+
+    private void initScanHintBlink() {
+        if (designUtsScanHint == null) {
+            return;
+        }
+        scanHintBlink = new javafx.animation.Timeline(
+                new javafx.animation.KeyFrame(javafx.util.Duration.ZERO,
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 1.0)),
+                new javafx.animation.KeyFrame(javafx.util.Duration.millis(500),
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 1.0)),
+                new javafx.animation.KeyFrame(javafx.util.Duration.millis(501),
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 0.0)),
+                new javafx.animation.KeyFrame(javafx.util.Duration.millis(1000),
+                        new javafx.animation.KeyValue(designUtsScanHint.opacityProperty(), 0.0))
+        );
+        scanHintBlink.setCycleCount(javafx.animation.Animation.INDEFINITE);
+    }
+
+    /** Spec note 1: the banner shows (and blinks) only when CRIS sent a QR. */
+    private void setScanHintShown(boolean show) {
+        if (designUtsScanHint == null) {
+            return;
+        }
+        designUtsScanHint.setVisible(show);
+        designUtsScanHint.setManaged(show);
+        if (scanHintBlink == null) {
+            return;
+        }
+        if (show) {
+            if (scanHintBlink.getStatus() != javafx.animation.Animation.Status.RUNNING) {
+                scanHintBlink.playFromStart();
+            }
+        } else {
+            scanHintBlink.stop();
+            designUtsScanHint.setOpacity(1.0);
+        }
     }
 
     private static void setUts(Label label, String value, String unset) {
