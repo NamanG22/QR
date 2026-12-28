@@ -68,8 +68,7 @@ public final class PacketBuilder {
                 frames.add(CommandFrame.wrap(CommandSet.PAY_MODE_CODE, data.getPayMode()));
             }
             if (data.getQrPayload() != null && !data.getQrPayload().isBlank()) {
-                String qr = UpiQueryAmount.overlayFare(data.getQrPayload(), data.getFare());
-                frames.add(CommandFrame.wrap(CommandSet.QR_PAYLOAD_CODE, qr));
+                frames.add(CommandFrame.wrap(CommandSet.QR_PAYLOAD_CODE, data.getQrPayload()));
             }
             return frames;
         }

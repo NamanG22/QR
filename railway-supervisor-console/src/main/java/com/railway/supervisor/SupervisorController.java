@@ -382,10 +382,8 @@ public class SupervisorController {
             }
             paymentGwPacked = trimOrEmpty(paymentGwField.getText());
             payModePacked = trimOrEmpty(payModeField.getText());
-            qrPayloadPacked = UpiQueryAmount.overlayFare(trimOrEmpty(qrPayloadField.getText()), fare);
-            if (!qrPayloadPacked.equals(trimOrEmpty(qrPayloadField.getText()))) {
-                qrPayloadField.setText(qrPayloadPacked);
-            }
+            // Sent exactly as entered: a real QR is signed, so its amount is never rewritten.
+            qrPayloadPacked = trimOrEmpty(qrPayloadField.getText());
             if (qrPayloadPacked.indexOf(CommandFrame.EOT) >= 0 || qrPayloadPacked.indexOf(CommandFrame.SOT) >= 0) {
                 showAlert(Alert.AlertType.ERROR, "Validation",
                         "QR payload cannot contain SOT $ or EOT ^.");

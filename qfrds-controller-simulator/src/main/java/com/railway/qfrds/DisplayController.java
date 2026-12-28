@@ -390,7 +390,7 @@ public final class DisplayController {
         statusView.pulseDisplayPipelineLed();
     }
 
-    /** Shows the QR CRIS sent (code 22). With no code 22 there is no QR: the app never makes its own. */
+    /** Shows the QR exactly as CRIS sent it (code 22); it is signed, so it is never edited. No code 22, no QR. */
     private void refreshUtsQrAndDisplay() {
         if (utsTicket.getQrPayload().isBlank()) {
             statusView.setQrGenerationStatus("—");
@@ -398,7 +398,7 @@ public final class DisplayController {
             statusView.pulseDisplayPipelineLed();
             return;
         }
-        String qrPayload = UpiQueryAmount.overlayFare(utsTicket.getQrPayload(), utsTicket.getFare());
+        String qrPayload = utsTicket.getQrPayload();
         QRGeneratorService.OptionalImageResult qrImage = qrGenerator.renderQrImage(qrPayload);
         if (!qrImage.isSuccess()) {
             statusView.setQrGenerationStatus("FAILED: " + qrImage.getError());
