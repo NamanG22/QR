@@ -202,7 +202,11 @@ public class PassengerDisplayView implements Initializable {
     @FXML
     private Label designUtsFrom;
     @FXML
+    private Label designUtsFromHi;
+    @FXML
     private Label designUtsTo;
+    @FXML
+    private Label designUtsToHi;
     @FXML
     private Label designUtsDate;
     @FXML
@@ -311,8 +315,8 @@ public class PassengerDisplayView implements Initializable {
 
         setUts(designUtsTerminalId, terminalShown, UNSET_TEXT);
         setUts(designUtsWindowNo, windowNo, UNSET_TEXT);
-        setUts(designUtsFrom, t.getSourceBoardText(), UNSET_TEXT);
-        setUts(designUtsTo, t.getDestinationBoardText(), UNSET_TEXT);
+        setStation(designUtsFrom, designUtsFromHi, t.getSource());
+        setStation(designUtsTo, designUtsToHi, t.getDestination());
         setUts(designUtsDate, utsDesignDate(t), UNSET_DATE);
         setUts(designUtsAdult, t.getAdult(), UNSET_SHORT);
         setUts(designUtsChild, t.getChild(), UNSET_SHORT);
@@ -701,8 +705,8 @@ public class PassengerDisplayView implements Initializable {
     private void clearDesignUtsValues() {
         setUts(designUtsTerminalId, "", UNSET_TEXT);
         setUts(designUtsWindowNo, "", UNSET_TEXT);
-        setUts(designUtsFrom, "", UNSET_TEXT);
-        setUts(designUtsTo, "", UNSET_TEXT);
+        setStation(designUtsFrom, designUtsFromHi, java.util.Optional.empty());
+        setStation(designUtsTo, designUtsToHi, java.util.Optional.empty());
         setUts(designUtsDate, "", UNSET_DATE);
         setUts(designUtsAdult, "", UNSET_SHORT);
         setUts(designUtsChild, "", UNSET_SHORT);
@@ -760,6 +764,28 @@ public class PassengerDisplayView implements Initializable {
     public void hidePrsScanHint() {
         setScanHintShown(designPrsScanHint, prsScanHintBlink, false);
     }
+
+    /** English name (or the station code) on top; the Hindi name under it, smaller, when CRIS sends one. */
+    private static void setStation(Label english, Label hindi, java.util.Optional<StationField> station) {
+        String en = station.map(StationField::displayName).orElse("");
+        String hi = station.map(StationField::getHindi)
+                .filter(h -> !h.isBlank() && !h.equalsIgnoreCase(en))
+                .orElse("");
+        setUts(english, en, UNSET_TEXT);
+        if (english != null) {
+            english.getStyleClass().remove(STATION_TWO_LINE);
+            if (!hi.isEmpty()) {
+                english.getStyleClass().add(STATION_TWO_LINE);
+            }
+        }
+        if (hindi != null) {
+            hindi.setText(hi);
+            hindi.setVisible(!hi.isEmpty());
+            hindi.setManaged(!hi.isEmpty());
+        }
+    }
+
+    private static final String STATION_TWO_LINE = "pv-design-uts-station-en-2line";
 
     private static void setUts(Label label, String value, String unset) {
         if (label == null) {

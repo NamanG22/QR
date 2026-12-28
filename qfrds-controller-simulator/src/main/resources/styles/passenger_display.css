@@ -340,6 +340,32 @@
     -fx-max-width: 8.8cm;
 }
 
+/* UTS From / To: English name, with the Hindi name under it when CRIS sends one (codes 01, 02). */
+.pv-design-uts-station {
+    -fx-spacing: 0;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.pv-design-uts-station-en {
+    -fx-wrap-text: false;
+    -fx-text-overrun: ellipsis;
+}
+
+.pv-design-uts-station-en-2line {
+    -fx-font-size: 8mm;
+}
+
+.pv-design-uts-station-hi {
+    -fx-font-family: "Tiro Devanagari Hindi", "Noto Sans Devanagari", "Mangal", sans-serif;
+    -fx-font-size: 7.5mm;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 3mm 0 3mm;
+    -fx-wrap-text: false;
+    -fx-text-overrun: ellipsis;
+}
+
 .pv-design-uts-header-left {
     -fx-padding: 0 0 0 2mm;
     -fx-spacing: 3mm;

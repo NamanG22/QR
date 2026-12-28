@@ -858,8 +858,12 @@
                                         </VBox>
                                         <StackPane alignment="CENTER_LEFT" styleClass="pv-design-prs-seg-rest-black"
                                                    HBox.hgrow="NEVER">
-                                            <Label fx:id="designUtsFrom" maxHeight="Infinity" maxWidth="Infinity"
-                                                   styleClass="pv-design-prs-value,pv-design-prs-value-lg" text="" wrapText="true"/>
+                                            <VBox alignment="CENTER_LEFT" styleClass="pv-design-uts-station">
+                                                        <Label fx:id="designUtsFrom" maxWidth="Infinity"
+                                                               styleClass="pv-design-prs-value,pv-design-prs-value-lg,pv-design-uts-station-en" text=""/>
+                                                        <Label fx:id="designUtsFromHi" managed="false" maxWidth="Infinity" visible="false"
+                                                               styleClass="pv-design-uts-station-hi" text=""/>
+                                                    </VBox>
                                         </StackPane>
                                     </HBox>
                                     <HBox maxWidth="Infinity" styleClass="pv-design-prs-half-tail" HBox.hgrow="ALWAYS">
@@ -871,8 +875,12 @@
                                         <StackPane alignment="CENTER_LEFT" maxWidth="Infinity"
                                                    styleClass="pv-design-prs-seg-147-black"
                                                    HBox.hgrow="ALWAYS">
-                                            <Label fx:id="designUtsTo" maxHeight="Infinity" maxWidth="Infinity"
-                                                   styleClass="pv-design-prs-value,pv-design-prs-value-lg" text="" wrapText="true"/>
+                                            <VBox alignment="CENTER_LEFT" styleClass="pv-design-uts-station">
+                                                        <Label fx:id="designUtsTo" maxWidth="Infinity"
+                                                               styleClass="pv-design-prs-value,pv-design-prs-value-lg,pv-design-uts-station-en" text=""/>
+                                                        <Label fx:id="designUtsToHi" managed="false" maxWidth="Infinity" visible="false"
+                                                               styleClass="pv-design-uts-station-hi" text=""/>
+                                                    </VBox>
                                         </StackPane>
                                     </HBox>
                                 </HBox>

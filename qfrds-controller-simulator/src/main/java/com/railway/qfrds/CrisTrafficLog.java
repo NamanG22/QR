@@ -63,8 +63,11 @@ final class CrisTrafficLog {
     /** One complete UTS {@code $...^} or PRS {@code SOH...ETX} frame, untruncated. */
     static void frameRx(String portName, String frame) {
         try {
-            byte[] bytes = frame == null ? new byte[0] : frame.getBytes(StandardCharsets.ISO_8859_1);
-            enqueue("FRAME-RX " + portName + " " + bytes.length + " chars | text: " + escape(bytes, bytes.length)
+            // The bytes as received: UTS frames are UTF-8 (Hindi names), PRS frames one byte per character.
+            boolean prs = frame != null && !frame.isEmpty() && frame.charAt(0) == PrsFrame.SOH;
+            byte[] bytes = frame == null ? new byte[0]
+                    : frame.getBytes(prs ? StandardCharsets.ISO_8859_1 : StandardCharsets.UTF_8);
+            enqueue("FRAME-RX " + portName + " " + bytes.length + " bytes | text: " + escape(bytes, bytes.length)
                     + " | hex: " + hex(bytes, bytes.length));
         } catch (Throwable ignored) {
             // Best-effort only.
