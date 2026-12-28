@@ -1000,7 +1000,7 @@
                                                        styleClass="pv-design-prs-qr-placeholder">
                                                 <Label styleClass="pv-design-prs-qr-hint" text=""/>
                                             </StackPane>
-                                            <ImageView fx:id="designUtsQrImage" fitHeight="225.0" fitWidth="225.0"
+                                            <ImageView fx:id="designUtsQrImage" fitHeight="255.0" fitWidth="255.0"
                                                        managed="false" preserveRatio="true" smooth="true" visible="false"/>
                                         </StackPane>
                                     </VBox>
