@@ -30,10 +30,6 @@ final class SerialDiagLog {
     }
 
     private static Path resolveLogDir() {
-        String localAppData = System.getenv("LOCALAPPDATA");
-        if (localAppData != null && !localAppData.isBlank()) {
-            return Path.of(localAppData, "QFRDS");
-        }
-        return Path.of(System.getProperty("user.home"), ".qfrds", "logs");
+        return LogDir.get();
     }
 }

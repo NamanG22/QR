@@ -82,7 +82,7 @@ No physical cable required.
 | Console: `could not open COMx` | Port in use by another app; close PuTTY/HyperTerminal |
 | Console connected, wire TX blinks, **display unchanged** | Controller is on the **wrong COM port** — check footer on passenger screen (`WAITING` = not listening). On thin client: Device Manager → Ports → set `QFRDS_CONTROLLER_PORT` to the RS232/USB port the cable is plugged into |
 | Footer shows `rx=0` after Generate | TX/RX swapped on cable, or controller COM wrong — try null-modem adapter or swap TX/RX wires |
-| Footer shows `rx=1+` but no ticket | Parse error — open `%LOCALAPPDATA%\QFRDS\serial.log` on thin client |
+| Footer shows `rx=1+` but no ticket | Parse error — open `logs\serial.log` in the project folder on the thin client |
 | Footer `WAITING · no COM in Device Manager` | Thin client has **zero** COM ports — plug USB-serial adapter on thin client |
 | Footer `WAITING · cannot open any port` | Ports exist but busy — close other apps using COM ports |
 | Garbled display | Baud mismatch — both sides must be 9600 8N1 |
@@ -99,7 +99,7 @@ Passenger display footer shows: `RS232 COMx · LIVE · rx=N · …`
 - **`LIVE` but `rx=0`** after Generate on console — cable/wiring issue (data not reaching the thin client COM port).
 - **`rx=1+`** — bytes received; display should update. If not, check `serial.log`.
 
-Log file: `%LOCALAPPDATA%\QFRDS\serial.log` (lists available ports at startup and each received line).
+Logs are in the `logs` folder of the project: `serial.log` (ports at startup and each received line) and `cris-YYYY-MM-DD.log` (everything CRIS sent, byte for byte, and every controller line). To share them: `git add logs`, commit and push.
 
 ## Packet format
 

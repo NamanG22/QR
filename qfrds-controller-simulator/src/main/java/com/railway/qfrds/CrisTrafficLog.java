@@ -19,8 +19,7 @@ import java.util.concurrent.atomic.AtomicLong;
  * Full capture of everything received from (and sent to) the CRIS terminal, plus every
  * controller log line, in a daily file: {@code <log dir>/cris-YYYY-MM-DD.log}.
  * <p>
- * Same folder as {@code serial.log}: {@code %LOCALAPPDATA%\QFRDS\} on Windows, otherwise
- * {@code ~/.qfrds/logs/}.
+ * Same folder as {@code serial.log}: {@code logs/} in the project when run from it, see {@link LogDir}.
  * <p>
  * Purely additive and best-effort: callers only enqueue, a daemon thread does the disk I/O,
  * and no method ever throws, so the serial read loop and the display are never slowed down or
@@ -177,11 +176,7 @@ final class CrisTrafficLog {
     }
 
     private static Path resolveLogDir() {
-        String localAppData = System.getenv("LOCALAPPDATA");
-        if (localAppData != null && !localAppData.isBlank()) {
-            return Path.of(localAppData, "QFRDS");
-        }
-        return Path.of(System.getProperty("user.home"), ".qfrds", "logs");
+        return LogDir.get();
     }
 
     private static String hex(byte[] data, int n) {

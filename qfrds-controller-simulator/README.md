@@ -49,7 +49,7 @@ No external download — JavaFX comes from Maven Central (`org.openjfx:*:win` ja
 
 Entry point: `com.railway.qfrds.Launcher` (starts `MainApp`).
 
-If **QFRDS.exe** exits immediately, open `%LOCALAPPDATA%\QFRDS\startup.log` for the error. Rebuild with a visible console:
+If **QFRDS.exe** exits immediately, open `%LOCALAPPDATA%\QFRDS\startup.log` for the error (the packaged app is not inside the project, so it logs there; `mvn javafx:run` logs to `logs/` in the project). Rebuild with a visible console:
 
 ```bat
 mvn clean verify -Pwindows-jpackage -DskipTests -Djpackage.win.console=true
