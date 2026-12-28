@@ -313,7 +313,7 @@ public class PassengerDisplayView implements Initializable {
         }
         setUts(designUtsTrainType, t.getTrainType().isBlank() ? "" : TrainTypeField.display(t.getTrainType()), UNSET_TEXT);
         setUts(designUtsPayMode, t.getPayMode(), UNSET_TEXT);
-        setUts(designUtsPaymentGw, t.getPaymentGw(), UNSET_TEXT);
+        setUts(designUtsPaymentGw, t.getPaymentGw(), "");
         setUts(designUtsTxnType, t.getTxnType().isBlank() ? "" : TxnTypeField.display(t.getTxnType()), UNSET_TEXT);
         setUts(designUtsOperatorName, operatorName, "");
 
@@ -695,7 +695,7 @@ public class PassengerDisplayView implements Initializable {
         setUts(designUtsFare, "", UNSET_FARE);
         setUts(designUtsTrainType, "", UNSET_TEXT);
         setUts(designUtsPayMode, "", UNSET_TEXT);
-        setUts(designUtsPaymentGw, "", UNSET_TEXT);
+        setUts(designUtsPaymentGw, "", "");
         setUts(designUtsTxnType, "", UNSET_TEXT);
         setUts(designUtsOperatorName, "", "");
         bindQr(designUtsQrImage, designUtsQrPlaceholder, null);

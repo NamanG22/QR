@@ -128,7 +128,7 @@ $2122SBI PAYMENT GATE WAY:^
 | 09 | Class | `I` or `II` |
 | 14 | Cancellation Refund | `CANC` + `RFND` + 5-digit amount |
 | 15 | Operator details | `$1534MUKESH KUMAR GARHWAL:NDLS99:99:3:^` (`name:terminal:window:shift:`) |
-| 21 | Payment gateway | `$2122SBI PAYMENT GATE WAY:^` — shown in the Payment Gateway box |
+| 21 | Payment gateway | `$2122SBI PAYMENT GATE WAY:^` — shown as sent in the box under Pay Mode (no label, as in the spec) |
 | 22 | QR Code for payment | UPI string, **no** trailing colon; length is three digits (e.g. `201`) |
 | 23 | Pay Mode | `$2319FREECHARGE UPI QR:^` — shown in the Pay Mode box |
 

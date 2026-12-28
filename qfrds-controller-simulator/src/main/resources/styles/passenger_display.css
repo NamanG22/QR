@@ -232,6 +232,13 @@
     -fx-max-width: 7.9cm;
 }
 
+/* Payment gateway (code 21): no label, as in the spec, so it spans the label and value columns above. */
+.pv-design-uts-box .pv-design-uts-gateway-value {
+    -fx-pref-width: 14.5cm;
+    -fx-min-width: 14.5cm;
+    -fx-max-width: 14.5cm;
+}
+
 .pv-design-uts-box .pv-design-uts-pay-value {
     -fx-pref-width: 8.1cm;
     -fx-min-width: 8.1cm;
