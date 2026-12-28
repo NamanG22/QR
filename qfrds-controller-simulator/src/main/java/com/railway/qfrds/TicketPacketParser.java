@@ -9,7 +9,7 @@ import java.util.Set;
 /**
  * Parses production command frames {@code $<code><Length><Data>^}.
  * <p>
- * UTS commands: 00 select, 01–09 fields, 12 txn type, 13 clear, 14 refund, 15 operator,
+ * UTS commands: 00 (or 11) select, 01–09 fields, 12 txn type, 13 clear, 14 refund, 15 operator,
  * 17–20 reserved stations, 21 payment GW, 22 QR payload, 23 pay mode.
  * Unknown codes still parse as legacy {@code KEY=value} until specified.
  * </p>
@@ -199,9 +199,9 @@ public final class TicketPacketParser {
         String code = unwrapped.code();
         String data = unwrapped.data();
 
-        if (CommandSet.UTS_CODE.equals(code)) {
+        if (CommandSet.UTS_CODE.equals(code) || CommandSet.UTS_CODE_ALT.equals(code)) {
             if (!CommandSet.UTS_DATA.equalsIgnoreCase(data)) {
-                return ParseResult.fail("code 00 (Thin Client UTS) expected data thUts");
+                return ParseResult.fail("code " + code + " (Thin Client UTS) expected data thUts");
             }
             return ParseResult.utsSelect();
         }
@@ -261,7 +261,7 @@ public final class TicketPacketParser {
         if (CommandSet.REFUND_CODE.equals(code)) {
             return CancellationRefund.unpack(data)
                     .map(r -> ParseResult.refund(data))
-                    .orElseGet(() -> ParseResult.fail("code 14 (Cancellation Refund) expected CANC+RFND+5-digit amount"));
+                    .orElseGet(() -> ParseResult.fail("code 14 (Cancellation Refund) expected CANC+RFND+amount (1 to 5 digits)"));
         }
         if (CommandSet.OPERATOR_CODE.equals(code)) {
             return OperatorSession.unpack(data)

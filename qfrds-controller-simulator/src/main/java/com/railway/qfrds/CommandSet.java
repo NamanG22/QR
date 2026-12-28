@@ -11,6 +11,8 @@ public final class CommandSet {
 
     /** Code 00 — Thin Client UTS. Data is {@code thUts} (on the wire {@code thUts:}). */
     public static final String UTS_CODE = "00";
+    /** The spec's command table lists UTS select as 11; its example uses 00. Both are accepted. */
+    public static final String UTS_CODE_ALT = "11";
     public static final String UTS_DATA = "thUts";
 
     /** Code 01 — Source Station. */

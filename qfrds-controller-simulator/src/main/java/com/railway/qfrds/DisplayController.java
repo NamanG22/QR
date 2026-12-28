@@ -246,7 +246,7 @@ public final class DisplayController {
             utsTicket = TicketData.blankUts();
             statusView.setDetectedTicketType("UTS");
             statusView.setQrGenerationStatus("—");
-            statusView.appendLog(LogFormatter.ts("Thin Client UTS selected (code 00)"));
+            statusView.appendLog(LogFormatter.ts("Thin Client UTS selected"));
             passengerView.applyTicketUpdate(utsTicket, null);
             statusView.pulseDisplayPipelineLed();
             return;
