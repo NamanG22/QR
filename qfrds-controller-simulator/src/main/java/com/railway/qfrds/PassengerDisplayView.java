@@ -216,6 +216,8 @@ public class PassengerDisplayView implements Initializable {
     @FXML
     private Label designUtsPayMode;
     @FXML
+    private Label designUtsPaymentGw;
+    @FXML
     private Label designUtsTxnType;
     @FXML
     private Label designUtsOperatorName;
@@ -293,7 +295,7 @@ public class PassengerDisplayView implements Initializable {
         utsClass.setText(t.getTravelClass().isBlank() ? "—" : t.getTravelClass());
         utsFare.setText(formatFareRupee(t.getFare()));
         utsTrainType.setText(t.getTrainType().isBlank() ? "—" : TrainTypeField.display(t.getTrainType()));
-        utsPayMode.setText(t.getPaymentGw().isBlank() ? "—" : t.getPaymentGw());
+        utsPayMode.setText(t.getPayMode().isBlank() ? "—" : t.getPayMode());
         utsTxnType.setText(t.getTxnType().isBlank() ? "—" : TxnTypeField.display(t.getTxnType()));
         utsOperator.setText(dash(operatorName));
 
@@ -310,7 +312,8 @@ public class PassengerDisplayView implements Initializable {
             designUtsFare.setText(plain.isBlank() ? UNSET_FARE : plain);
         }
         setUts(designUtsTrainType, t.getTrainType().isBlank() ? "" : TrainTypeField.display(t.getTrainType()), UNSET_TEXT);
-        setUts(designUtsPayMode, t.getPaymentGw(), UNSET_TEXT);
+        setUts(designUtsPayMode, t.getPayMode(), UNSET_TEXT);
+        setUts(designUtsPaymentGw, t.getPaymentGw(), UNSET_TEXT);
         setUts(designUtsTxnType, t.getTxnType().isBlank() ? "" : TxnTypeField.display(t.getTxnType()), UNSET_TEXT);
         setUts(designUtsOperatorName, operatorName, "");
 
@@ -692,6 +695,7 @@ public class PassengerDisplayView implements Initializable {
         setUts(designUtsFare, "", UNSET_FARE);
         setUts(designUtsTrainType, "", UNSET_TEXT);
         setUts(designUtsPayMode, "", UNSET_TEXT);
+        setUts(designUtsPaymentGw, "", UNSET_TEXT);
         setUts(designUtsTxnType, "", UNSET_TEXT);
         setUts(designUtsOperatorName, "", "");
         bindQr(designUtsQrImage, designUtsQrPlaceholder, null);

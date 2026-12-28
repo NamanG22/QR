@@ -966,8 +966,17 @@
                                                 <Label fx:id="designUtsTxnType" maxHeight="Infinity" maxWidth="Infinity"
                                                        styleClass="pv-design-prs-value" text="" wrapText="true"/>
                                             </StackPane>
-                                            <Region maxWidth="Infinity" styleClass="pv-design-uts-txn-fill"
-                                                    HBox.hgrow="ALWAYS"/>
+                                            <VBox alignment="CENTER" styleClass="pv-design-prs-seg-62-24,pv-design-uts-train-type"
+                                                  HBox.hgrow="NEVER">
+                                                <Label styleClass="pv-design-prs-label-en,pv-design-uts-txn-en" text="Payment"/>
+                                                <Label styleClass="pv-design-prs-label-en,pv-design-uts-txn-en" text="Gateway"/>
+                                            </VBox>
+                                            <StackPane alignment="CENTER_LEFT" maxWidth="Infinity"
+                                                       styleClass="pv-design-prs-seg-81-24,pv-design-uts-pay-value"
+                                                       HBox.hgrow="ALWAYS">
+                                                <Label fx:id="designUtsPaymentGw" maxHeight="Infinity" maxWidth="Infinity"
+                                                       styleClass="pv-design-prs-value" text="" wrapText="true"/>
+                                            </StackPane>
                                         </HBox>
                                     </VBox>
                                     <StackPane alignment="CENTER" maxWidth="Infinity"

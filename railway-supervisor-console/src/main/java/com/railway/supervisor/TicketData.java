@@ -24,6 +24,7 @@ public final class TicketData {
     private final OperatorSession operator;
     private final String paymentGw;
     private final String qrPayload;
+    private final String payMode;
 
     public TicketData(
             TicketType ticketType,
@@ -41,7 +42,8 @@ public final class TicketData {
             String txnType,
             OperatorSession operator,
             String paymentGw,
-            String qrPayload
+            String qrPayload,
+            String payMode
     ) {
         this.ticketType = Objects.requireNonNull(ticketType, "ticketType");
         this.source = Objects.requireNonNull(source, "source");
@@ -59,6 +61,7 @@ public final class TicketData {
         this.operator = operator;
         this.paymentGw = paymentGw == null ? "" : paymentGw;
         this.qrPayload = qrPayload == null ? "" : qrPayload;
+        this.payMode = payMode == null ? "" : payMode;
     }
 
     public TicketType getTicketType() {
@@ -131,5 +134,9 @@ public final class TicketData {
 
     public String getQrPayload() {
         return qrPayload;
+    }
+
+    public String getPayMode() {
+        return payMode;
     }
 }

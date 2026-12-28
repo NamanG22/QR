@@ -1055,18 +1055,6 @@ VBox.pv-design-uts-train-type {
     -fx-wrap-text: false;
 }
 
-.pv-design-uts-txn-fill {
-    -fx-background-color: #000000;
-    -fx-border-width: 0;
-    -fx-background-insets: 0;
-    -fx-pref-width: 14.5cm;
-    -fx-min-width: 14.5cm;
-    -fx-max-width: 14.5cm;
-    -fx-pref-height: 2.4cm;
-    -fx-min-height: 2.4cm;
-    -fx-max-height: 2.4cm;
-}
-
 .pv-design-prs-seg-48 {
     -fx-background-color: #ffffff;
     -fx-border-width: 0;

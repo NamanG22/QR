@@ -10,7 +10,7 @@ import java.util.Set;
  * Parses production command frames {@code $<code><Length><Data>^}.
  * <p>
  * UTS commands: 00 select, 01–09 fields, 12 txn type, 13 clear, 14 refund, 15 operator,
- * 17–20 reserved stations, 21 payment GW, 22 QR payload.
+ * 17–20 reserved stations, 21 payment GW, 22 QR payload, 23 pay mode.
  * Unknown codes still parse as legacy {@code KEY=value} until specified.
  * </p>
  */
@@ -41,6 +41,7 @@ public final class TicketPacketParser {
         DEST_STATION_3,
         PAYMENT_GW,
         QR_PAYLOAD,
+        PAY_MODE,
         TICKET
     }
 
@@ -146,6 +147,10 @@ public final class TicketPacketParser {
 
         public static ParseResult qrPayload(String payload) {
             return new ParseResult(Kind.QR_PAYLOAD, Optional.empty(), Optional.empty(), Optional.of(payload), Optional.empty());
+        }
+
+        public static ParseResult payMode(String payMode) {
+            return new ParseResult(Kind.PAY_MODE, Optional.empty(), Optional.empty(), Optional.of(payMode), Optional.empty());
         }
 
         public static ParseResult ticket(TicketData data) {
@@ -285,6 +290,13 @@ public final class TicketPacketParser {
                 return ParseResult.fail("code 22 (QR Code) expected non-empty QR payload");
             }
             return ParseResult.qrPayload(data);
+        }
+
+        if (CommandSet.PAY_MODE_CODE.equals(code)) {
+            if (data.isBlank()) {
+                return ParseResult.fail("code 23 (Pay Mode) expected non-empty data");
+            }
+            return ParseResult.payMode(data.trim());
         }
 
         return parseLegacyTicket(unwrapped);

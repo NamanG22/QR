@@ -99,6 +99,8 @@ public class SupervisorController {
     @FXML
     private TextField qrPayloadField;
     @FXML
+    private TextField payModeField;
+    @FXML
     private Label transactionLabel;
     @FXML
     private TextField transactionField;
@@ -210,6 +212,7 @@ public class SupervisorController {
         windowField.setText("99");
         shiftField.setText("3");
         paymentGwField.setText("SBI PAYMENT GATE WAY");
+        payModeField.setText("UPI QR");
         qrPayloadField.setText(
                 "upi://pay?pa=abc@sbi&pn=test&mc=&tr=ref000003&tn=&am=1&cu=INR&url=&mode=05&purpose=03&orgid=159002&sign=MEUCIFaORLs4mJLK7pSkb5eP69d5Xd6LstvC6xJjSXeQO9HvAiEAZh7T/OYWhaPmraL4VsY6RkVXaBq+Hel2iRewCOARItf=");
         prsTrainField.setText("12420");
@@ -307,6 +310,7 @@ public class SupervisorController {
         OperatorSession operatorPacked = null;
         String paymentGwPacked = null;
         String qrPayloadPacked = null;
+        String payModePacked = null;
         String farePacked = fare;
 
         if (src.isEmpty() || dst.isEmpty()) {
@@ -377,6 +381,7 @@ public class SupervisorController {
                 return;
             }
             paymentGwPacked = trimOrEmpty(paymentGwField.getText());
+            payModePacked = trimOrEmpty(payModeField.getText());
             qrPayloadPacked = UpiQueryAmount.overlayFare(trimOrEmpty(qrPayloadField.getText()), fare);
             if (!qrPayloadPacked.equals(trimOrEmpty(qrPayloadField.getText()))) {
                 qrPayloadField.setText(qrPayloadPacked);
@@ -384,6 +389,11 @@ public class SupervisorController {
             if (qrPayloadPacked.indexOf(CommandFrame.EOT) >= 0 || qrPayloadPacked.indexOf(CommandFrame.SOT) >= 0) {
                 showAlert(Alert.AlertType.ERROR, "Validation",
                         "QR payload cannot contain SOT $ or EOT ^.");
+                return;
+            }
+            if (payModePacked.indexOf(CommandFrame.EOT) >= 0 || payModePacked.indexOf(CommandFrame.SOT) >= 0) {
+                showAlert(Alert.AlertType.ERROR, "Validation",
+                        "Pay Mode cannot contain SOT $ or EOT ^.");
                 return;
             }
         }
@@ -405,7 +415,8 @@ public class SupervisorController {
                 txnTypePacked,
                 operatorPacked,
                 paymentGwPacked,
-                qrPayloadPacked
+                qrPayloadPacked,
+                payModePacked
         );
         java.util.List<String> frames = PacketBuilder.buildFrames(data, ts);
 

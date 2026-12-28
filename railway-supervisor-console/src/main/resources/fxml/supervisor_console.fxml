@@ -138,11 +138,12 @@
                         <TextField fx:id="shiftField" prefWidth="48.0" promptText="3"/>
                     </HBox>
 
-                    <Label fx:id="paymentLabel" styleClass="field-label" text="Pay GW / QR"
+                    <Label fx:id="paymentLabel" styleClass="field-label" text="Pay GW / Mode / QR"
                            GridPane.columnIndex="0" GridPane.rowIndex="11"/>
                     <HBox fx:id="paymentBox" alignment="CENTER_LEFT" spacing="8.0"
                           GridPane.columnIndex="1" GridPane.rowIndex="11">
-                        <TextField fx:id="paymentGwField" prefWidth="120.0" promptText="Payment GW"/>
+                        <TextField fx:id="paymentGwField" prefWidth="120.0" promptText="Payment GW (21)"/>
+                        <TextField fx:id="payModeField" prefWidth="120.0" promptText="Pay Mode (23)"/>
                         <TextField fx:id="qrPayloadField" HBox.hgrow="ALWAYS" promptText="QR payload (code 22, optional)"/>
                     </HBox>
 

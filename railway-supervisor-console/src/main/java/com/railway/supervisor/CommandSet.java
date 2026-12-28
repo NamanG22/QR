@@ -82,6 +82,9 @@ public final class CommandSet {
     /** Code 22 — QR payload string. No trailing colon; length is three digits when ≥100. */
     public static final String QR_PAYLOAD_CODE = "22";
 
+    /** Code 23 — Pay Mode label (e.g. {@code CASH}, {@code UPI}, {@code FREECHARGE UPI QR}). Length varies. */
+    public static final String PAY_MODE_CODE = "23";
+
     private CommandSet() {
     }
 }

@@ -11,7 +11,7 @@ import java.util.Objects;
  * Builds production RS232 command frames {@code $<code><Length><Data>^}.
  * <p>
  * UTS issue sequence: 13 clear, 00 select, 15 operator, 01–08, 09 class, 12 txn type,
- * 21 payment GW, 22 QR payload (22 omitted when empty).
+ * 21 payment GW, 23 pay mode, 22 QR payload (21, 23 and 22 omitted when empty).
  * Codes 17–20 are reserved and are not sent. Code 14 is a separate refund command.
  * PRS uses a separate SOH/STX/ETX envelope ({@link PrsFrame}).
  * </p>
@@ -63,6 +63,9 @@ public final class PacketBuilder {
             frames.add(CommandFrame.wrap(CommandSet.TXN_TYPE_CODE, data.getTxnType()));
             if (data.getPaymentGw() != null && !data.getPaymentGw().isBlank()) {
                 frames.add(CommandFrame.wrap(CommandSet.PAYMENT_GW_CODE, data.getPaymentGw()));
+            }
+            if (data.getPayMode() != null && !data.getPayMode().isBlank()) {
+                frames.add(CommandFrame.wrap(CommandSet.PAY_MODE_CODE, data.getPayMode()));
             }
             if (data.getQrPayload() != null && !data.getQrPayload().isBlank()) {
                 String qr = UpiQueryAmount.overlayFare(data.getQrPayload(), data.getFare());

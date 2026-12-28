@@ -347,6 +347,12 @@ public final class DisplayController {
             applyUtsPartial("Payment gateway (code 21): " + gateway);
             return;
         }
+        if (kind == TicketPacketParser.Kind.PAY_MODE) {
+            String payMode = result.getTwoDigit().orElseThrow();
+            utsTicket = utsTicket.withPayMode(payMode);
+            applyUtsPartial("Pay Mode (code 23): " + payMode);
+            return;
+        }
         if (kind == TicketPacketParser.Kind.QR_PAYLOAD) {
             String payload = result.getTwoDigit().orElseThrow();
             utsTicket = utsTicket.withQrPayload(payload);
