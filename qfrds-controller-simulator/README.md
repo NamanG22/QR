@@ -84,7 +84,7 @@ $2122SBI PAYMENT GATE WAY:^
 
 Train type display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, R=RAJ, D=SHT, M=RMT, H=DHI, J=JAN, P=PRM. Unknown transaction codes show **INVALID**. Codes **17–20** are reserved. Clear (`$1303:^`) blanks every field. Refund: `$1415CANCRFND00790:^`. QR (code 22) has a 3-digit length and no trailing colon.
 
-QR payload embedded in the QR matrix:
+UTS shows a QR only when code 22 arrives; there is no built-in UPI ID. Legacy `KEY=value` tickets use this QR text, or a UPI link when `QFRDS_UPI_VPA` is set:
 
 ```text
 TXN=<txn>|FARE=<fare>|SRC=<src>|DST=<dst>|TS=<timestamp>[|PNAME=<name>]

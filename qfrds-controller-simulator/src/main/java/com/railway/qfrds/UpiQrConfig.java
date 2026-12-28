@@ -4,12 +4,14 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 /**
- * UPI payment QR settings. Override with {@code QFRDS_UPI_VPA} / {@code QFRDS_UPI_PAYEE_NAME}.
+ * UPI payment QR settings for the legacy {@code KEY=value} ticket packets only. Set
+ * {@code QFRDS_UPI_VPA} / {@code QFRDS_UPI_PAYEE_NAME} to enable. There is no built-in default:
+ * UTS tickets show a QR only when the CRIS application sends one (code 22).
  */
 public final class UpiQrConfig {
 
-    private static final String DEFAULT_VPA = "9289704566@ptsbi";
-    private static final String DEFAULT_PAYEE_NAME = "Naman Garg";
+    private static final String DEFAULT_VPA = null;
+    private static final String DEFAULT_PAYEE_NAME = "Indian Railways";
 
     private static final String ENV_VPA = "QFRDS_UPI_VPA";
     private static final String ENV_PAYEE_NAME = "QFRDS_UPI_PAYEE_NAME";

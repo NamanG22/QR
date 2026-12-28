@@ -45,13 +45,8 @@ public final class DisplayController {
             statusView.setLinkLabel(serial.linkLabel());
             statusView.setMockMode(serial.isMockMode());
             statusView.setReconnectCount(serial.getReconnectAttempts());
-            if (UpiQrConfig.isConfigured()) {
-                statusView.appendLog(LogFormatter.ts(
-                        "UPI QR enabled — VPA " + UpiQrConfig.vpa() + " (" + UpiQrConfig.payeeName() + ")"));
-            } else {
-                statusView.appendLog(LogFormatter.ts(
-                        "UPI QR not set — using ticket-text QR"));
-            }
+            statusView.appendLog(LogFormatter.ts(
+                    "UTS QR is shown only when CRIS sends code 22"));
             statusView.appendLog(LogFormatter.ts(
                     SerialPortConfig.useExplicitPort()
                             ? "RS232 listener on " + SerialPortConfig.explicitPortName()
@@ -387,7 +382,7 @@ public final class DisplayController {
     private void applyUtsPartial(String message) {
         statusView.setDetectedTicketType("UTS");
         statusView.appendLog(LogFormatter.ts(message));
-        if (!utsTicket.getQrPayload().isBlank() || !utsTicket.getFare().isBlank()) {
+        if (!utsTicket.getQrPayload().isBlank()) {
             refreshUtsQrAndDisplay();
         } else {
             passengerView.applyTicketUpdate(utsTicket, null);
@@ -395,10 +390,15 @@ public final class DisplayController {
         statusView.pulseDisplayPipelineLed();
     }
 
+    /** Shows the QR CRIS sent (code 22). With no code 22 there is no QR: the app never makes its own. */
     private void refreshUtsQrAndDisplay() {
-        String qrPayload = utsTicket.getQrPayload().isBlank()
-                ? qrGenerator.buildQrPayload(utsTicket)
-                : UpiQueryAmount.overlayFare(utsTicket.getQrPayload(), utsTicket.getFare());
+        if (utsTicket.getQrPayload().isBlank()) {
+            statusView.setQrGenerationStatus("—");
+            passengerView.applyTicketUpdate(utsTicket, null);
+            statusView.pulseDisplayPipelineLed();
+            return;
+        }
+        String qrPayload = UpiQueryAmount.overlayFare(utsTicket.getQrPayload(), utsTicket.getFare());
         QRGeneratorService.OptionalImageResult qrImage = qrGenerator.renderQrImage(qrPayload);
         if (!qrImage.isSuccess()) {
             statusView.setQrGenerationStatus("FAILED: " + qrImage.getError());
