@@ -243,7 +243,8 @@ public final class DisplayController {
         utsIdleTimer.playFromStart();
         TicketPacketParser.Kind kind = result.getKind().orElse(null);
         if (kind == TicketPacketParser.Kind.UTS_SELECT) {
-            utsTicket = TicketData.blankUts();
+            // Operator, terminal and window stay until CRIS sends new ones or a clear (spec note 2).
+            utsTicket = TicketData.blankUtsKeepingOperator(utsTicket.getOperator());
             statusView.setDetectedTicketType("UTS");
             statusView.setQrGenerationStatus("—");
             statusView.appendLog(LogFormatter.ts("Thin Client UTS selected"));
