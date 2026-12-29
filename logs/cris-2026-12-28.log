@@ -1,0 +1,16 @@
+2026-12-28 21:32:35.706 APP [2026-12-28 21:32:35.558] Controller status UI initialized.
+2026-12-28 21:32:36.484 DIAG Available ports: COM1 (Communications Port (COM1))
+2026-12-28 21:32:36.497 DIAG Listening on COM1
+2026-12-28 21:32:38.560 APP [2026-12-28 21:32:36.487] Serial listener — port(s): COM1
+2026-12-28 21:32:38.562 APP [2026-12-28 21:32:38.562] UTS QR is shown only when CRIS sends code 22
+2026-12-28 21:32:38.563 APP [2026-12-28 21:32:38.563] RS232 listener on COM1
+2026-12-28 21:32:38.565 APP [2026-12-28 21:32:36.497] RS232 listener active on COM1 @ 9600 8N1 (blocking poll).
+2026-12-28 21:34:03.023 APP [2026-12-28 21:34:03.023] Serial listener stopped.
+2026-12-28 21:37:06.606 APP [2026-12-28 21:37:06.597] Controller status UI initialized.
+2026-12-28 21:37:07.660 DIAG Available ports: COM1 (Communications Port (COM1))
+2026-12-28 21:37:07.706 DIAG Listening on COM1
+2026-12-28 21:37:11.211 APP [2026-12-28 21:37:07.663] Serial listener — port(s): COM1
+2026-12-28 21:37:11.218 APP [2026-12-28 21:37:11.218] UTS QR is shown only when CRIS sends code 22
+2026-12-28 21:37:11.219 APP [2026-12-28 21:37:11.218] RS232 listener on COM1
+2026-12-28 21:37:11.220 APP [2026-12-28 21:37:07.704] RS232 listener active on COM1 @ 9600 8N1 (blocking poll).
+2026-12-28 21:37:56.192 APP [2026-12-28 21:37:56.192] Serial listener stopped.
