@@ -70,6 +70,9 @@ public final class DisplayController {
     }
 
     /** Drops the idle UTS ticket. A PRS ticket on screen is left alone. JavaFX thread only. */
+    /** TEMP (CRIS testing): code 13 is logged but does not clear the screen. */
+    private static final boolean IGNORE_CLEAR_TEMP = true;
+
     private void flushIdleUts() {
         utsTicket = TicketData.blankUtsKeepingOperator(utsTicket.getOperator());
         if (!passengerView.isUtsShown()) {
@@ -316,6 +319,11 @@ public final class DisplayController {
             return;
         }
         if (kind == TicketPacketParser.Kind.CLEAR) {
+            // TEMP (CRIS testing): ignore code 13 so the ticket stays on screen. Revert this block.
+            if (IGNORE_CLEAR_TEMP) {
+                statusView.appendLog(LogFormatter.ts("Clear display (code 13) received — IGNORED (temporary)"));
+                return;
+            }
             // Code 13 clears the ticket but keeps operator name, terminal ID and window number (from code 15).
             utsTicket = TicketData.blankUtsKeepingOperator(utsTicket.getOperator());
             prsTicket = PrsTdrc.blank();
