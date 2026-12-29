@@ -74,14 +74,43 @@ public final class CommandFrame {
         if ("$1303:^".equals(trimmed) || "$1302:^".equals(trimmed) || "$132:^".equals(trimmed)) {
             return Optional.of(new Unwrapped("13", ""));
         }
-        Optional<Unwrapped> production = unwrapProduction(trimmed);
+        // First the spec's count (data + ":^", as the console sends), then the count real CRIS
+        // sends: the data only, without the trailing ":" and "^" (seen on the CRIS link, e.g. $1204JRNY:^).
+        Optional<Unwrapped> production = unwrapProduction(trimmed, false);
+        if (production.isEmpty()) {
+            production = unwrapProduction(trimmed, true);
+        }
+        if (production.isEmpty()) {
+            production = unwrapIgnoringLength(trimmed);
+        }
         if (production.isPresent()) {
             return production;
         }
         return unwrapLegacy(trimmed);
     }
 
-    private static Optional<Unwrapped> unwrapProduction(String trimmed) {
+    /**
+     * Last resort for a frame whose 2-digit Length matches neither count. Real CRIS sends e.g.
+     * {@code $050101:^} (Length 01 for the two characters {@code 01}). The frame is already marked by
+     * {@code $} and {@code ^} and each field checks its own value, so the Length is not needed. Never for
+     * the QR (code 22): a QR must match its Length, so a damaged one is never shown.
+     */
+    private static Optional<Unwrapped> unwrapIgnoringLength(String trimmed) {
+        if (trimmed.length() < 6) {
+            return Optional.empty();
+        }
+        String code = trimmed.substring(1, 3);
+        if (!code.matches("\\d{2}") || "22".equals(code) || !trimmed.substring(3, 5).matches("\\d{2}")) {
+            return Optional.empty();
+        }
+        String data = trimmed.substring(5, trimmed.length() - 1);
+        if (data.endsWith(String.valueOf(SEP))) {
+            data = data.substring(0, data.length() - 1);
+        }
+        return Optional.of(new Unwrapped(code, data));
+    }
+
+    private static Optional<Unwrapped> unwrapProduction(String trimmed, boolean dataOnly) {
         String code = trimmed.substring(1, 3);
         if (!code.matches("\\d{2}")) {
             return Optional.empty();
@@ -99,13 +128,16 @@ public final class CommandFrame {
                 break;
             }
             String suffix = rest.substring(digits);
-            int actual = suffix.getBytes(StandardCharsets.UTF_8).length;
-            if (declared != actual || suffix.isEmpty() || suffix.charAt(suffix.length() - 1) != EOT) {
+            if (suffix.isEmpty() || suffix.charAt(suffix.length() - 1) != EOT) {
                 continue;
             }
             String data = suffix.substring(0, suffix.length() - 1);
             if (data.endsWith(String.valueOf(SEP))) {
                 data = data.substring(0, data.length() - 1);
+            }
+            String counted = dataOnly ? data : suffix;
+            if (declared != counted.getBytes(StandardCharsets.UTF_8).length) {
+                continue;
             }
             return Optional.of(new Unwrapped(code, data));
         }

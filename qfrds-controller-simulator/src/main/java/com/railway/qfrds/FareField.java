@@ -3,10 +3,10 @@ package com.railway.qfrds;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-/** Variable-length fare payload: 1–5 numeric digits. */
+/** Variable-length fare payload: 1–5 digits, optionally with decimals as CRIS sends them (e.g. {@code 0.00}). */
 public final class FareField {
 
-    private static final Pattern DIGITS = Pattern.compile("\\d{1,5}");
+    private static final Pattern DIGITS = Pattern.compile("\\d{1,5}(\\.\\d{1,2})?");
 
     private FareField() {
     }

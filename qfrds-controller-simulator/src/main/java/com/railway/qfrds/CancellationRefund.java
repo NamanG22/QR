@@ -3,7 +3,9 @@ package com.railway.qfrds;
 import java.util.Optional;
 
 /**
- * Cancellation refund (command 14): {@code CANC} + {@code RFND} + amount of 1 to 5 digits.
+ * Cancellation refund (command 14): {@code CANC} + {@code RFND} + amount of 1 to 5 digits, run
+ * together as in the spec ({@code CANCRFND00790}) or colon-separated with decimals as CRIS sends it
+ * ({@code CANC:RFND:0.00}).
  */
 public final class CancellationRefund {
 
@@ -25,9 +27,11 @@ public final class CancellationRefund {
         return type;
     }
 
-    /** Amount without leading zeros, e.g. {@code 790}. */
+    /** Amount without leading zeros, decimals kept: {@code 00790} is {@code 790}, {@code 0.00} stays {@code 0.00}. */
     public String getAmount() {
-        return String.valueOf(Integer.parseInt(amount));
+        int dot = amount.indexOf('.');
+        String whole = dot < 0 ? amount : amount.substring(0, dot);
+        return Integer.parseInt(whole) + (dot < 0 ? "" : amount.substring(dot));
     }
 
     public String pack() {
@@ -35,15 +39,19 @@ public final class CancellationRefund {
     }
 
     public static Optional<CancellationRefund> unpack(String data) {
-        if (data == null || data.length() < 9 || data.length() > 13) {
+        if (data == null) {
             return Optional.empty();
         }
-        String code = data.substring(0, 4);
-        String type = data.substring(4, 8);
-        String amount = data.substring(8);
+        String compact = data.trim().replace(":", "");
+        if (compact.length() < 9) {
+            return Optional.empty();
+        }
+        String code = compact.substring(0, 4);
+        String type = compact.substring(4, 8);
+        String amount = compact.substring(8);
         if (!CommandSet.REFUND_CODE_VALUE.equals(code)
                 || !CommandSet.REFUND_TYPE_VALUE.equals(type)
-                || !amount.matches("\\d{1,5}")) {
+                || !amount.matches("\\d{1,5}(\\.\\d{1,2})?")) {
             return Optional.empty();
         }
         return Optional.of(new CancellationRefund(code, type, amount));

@@ -765,6 +765,8 @@ public class PassengerDisplayView implements Initializable {
         String en = station.map(StationField::displayName).orElse("");
         String hi = station.map(StationField::getHindi)
                 .filter(h -> !h.isBlank() && !h.equalsIgnoreCase(en))
+                // CRIS currently loses Hindi letters before sending and they arrive as "?". Show none.
+                .filter(h -> !h.matches("[?\\s]+"))
                 .orElse("");
         setUts(english, en, UNSET_TEXT);
         if (english != null) {
