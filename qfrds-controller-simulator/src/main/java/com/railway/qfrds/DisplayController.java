@@ -316,12 +316,14 @@ public final class DisplayController {
             return;
         }
         if (kind == TicketPacketParser.Kind.CLEAR) {
-            utsTicket = TicketData.blankUts();
+            // Code 13 clears the ticket but keeps operator name, terminal ID and window number (from code 15).
+            utsTicket = TicketData.blankUtsKeepingOperator(utsTicket.getOperator());
             prsTicket = PrsTdrc.blank();
             statusView.setDetectedTicketType("UTS");
             statusView.setQrGenerationStatus("—");
-            statusView.appendLog(LogFormatter.ts("Clear display (code 13)"));
+            statusView.appendLog(LogFormatter.ts("Clear display (code 13) — operator, terminal and window kept"));
             passengerView.clearDisplay();
+            passengerView.applyTicketUpdate(utsTicket, null);
             statusView.pulseDisplayPipelineLed();
             return;
         }

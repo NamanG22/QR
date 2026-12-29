@@ -82,7 +82,7 @@ $1534MUKESH KUMAR GARHWAL:NDLS99:99:3:^
 $2122SBI PAYMENT GATE WAY:^
 ```
 
-Train type display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, H=DHI, A=ANT, M=MHS, U=EMU, N=MHE, B=ABS, W=ABE. Unknown transaction codes show **INVALID**. Codes **17–20** are reserved. Clear (`$1303:^`) blanks every field. Refund: `$1415CANCRFND00790:^` or `$1413CANCRFND790:^`. UTS select: `$007thUts:^` or `$1107thUts:^`. QR (code 22) has a 3-digit length and no trailing colon.
+Train type display: O=ORD, E=M/E, S=SUP, T=MMT, C=COM, H=DHI, A=ANT, M=MHS, U=EMU, N=MHE, B=ABS, W=ABE. Unknown transaction codes show **INVALID**. Codes **17–20** are reserved. Clear (`$1303:^`) blanks every field except operator name, terminal ID and window number, which stay until a new code 15 replaces them. Refund: `$1415CANCRFND00790:^` or `$1413CANCRFND790:^`. UTS select: `$007thUts:^` or `$1107thUts:^`. QR (code 22) has a 3-digit length and no trailing colon.
 
 After 5 minutes without a valid UTS command, the UTS screen clears except operator, terminal and window. PRS tickets are not cleared.
 
